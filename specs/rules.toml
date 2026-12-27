@@ -108,3 +108,70 @@ return true
 '''
 [rules.GOST-005.messages]
 ERR_BINARY_IN_GIT = "Pre-compiled binary file detected in git repository: {file}"
+
+[rules.GOST-006]
+name = "NO-DEBUG-TOKENS"
+severity = "error"
+scope = "project"
+docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-006"
+description = "No debug token (dbg!, debugger;, var_dump, dd(), print_r, console.log) may remain in final code files"
+script = '''
+local tokens = {"dbg!", "debugger;", "var_dump", "print_r", "console.log", "dd()"}
+local code_exts = {".rs", ".js", ".ts", ".php", ".sh", ".py"}
+local files = gost.list_files(".")
+for _, f in ipairs(files) do
+    local is_code = false
+    for _, ext in ipairs(code_exts) do
+        if f:sub(-#ext) == ext then is_code = true end
+    end
+    local excluded = f:find("test", 1, true) or f:find("fixture", 1, true) or f:find("spec", 1, true) or f:sub(1, 5) == "docs/"
+    if is_code and not excluded then
+        local content = gost.read_file(f)
+        if content then
+            for _, tok in ipairs(tokens) do
+                if content:find(tok, 1, true) then
+                    return false, "ERR_DEBUG_TOKEN_FOUND", { file = f, token = tok }
+                end
+            end
+        end
+    end
+end
+return true
+'''
+[rules.GOST-006.messages]
+ERR_DEBUG_TOKEN_FOUND = "Debug token '{token}' found in final code file: {file}"
+
+[rules.GOST-007]
+name = "COVERAGE-GATE-IN-CI"
+severity = "error"
+scope = "project"
+docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-007"
+description = "Repositories with a code manifest must declare a coverage job in the hermetic CI pipeline with a machine-readable threshold of at least 90 percent"
+script = '''
+local manifests = {"Cargo.toml", "package.json", "composer.json", "pyproject.toml"}
+local has_manifest = false
+for _, m in ipairs(manifests) do
+    if gost.file_exists(m) then has_manifest = true end
+end
+if not has_manifest then
+    return true
+end
+if not gost.file_exists(".forgejo/workflows/ci.yml") then
+    return false, "ERR_COVERAGE_GATE_MISSING", {}
+end
+local ci = gost.read_file(".forgejo/workflows/ci.yml")
+if not ci or not ci:find("coverage", 1, true) then
+    return false, "ERR_COVERAGE_GATE_MISSING", {}
+end
+local threshold = ci:match("COVERAGE_MIN[^%d]*(%d+)") or ci:match("%-%-fail%-under[^%d]*(%d+)") or ci:match("%-%-min%-coverage[^%d]*(%d+)")
+if not threshold then
+    return false, "ERR_COVERAGE_GATE_MISSING", {}
+end
+if tonumber(threshold) < 90 then
+    return false, "ERR_COVERAGE_THRESHOLD_BELOW_90", { threshold = threshold }
+end
+return true
+'''
+[rules.GOST-007.messages]
+ERR_COVERAGE_GATE_MISSING = "Coverage job with a machine-readable threshold is missing from .forgejo/workflows/ci.yml"
+ERR_COVERAGE_THRESHOLD_BELOW_90 = "Coverage threshold '{threshold}' is below the required minimum of 90"
