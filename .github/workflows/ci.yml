@@ -29,7 +29,7 @@ jobs:
           test -f site/_headers || { echo "site/_headers missing"; exit 1; }
           test -f specs/pt/SPEC.md || { echo "specs/pt/SPEC.md missing"; exit 1; }
           test -f specs/en/SPEC.md || { echo "specs/en/SPEC.md missing"; exit 1; }
-          test -f specs/rules.json || { echo "specs/rules.json missing"; exit 1; }
+          test -f specs/rules.toml || { echo "specs/rules.toml missing"; exit 1; }
           test -f specs/languages/php.md || { echo "specs/languages/php.md missing"; exit 1; }
           test -f specs/languages/rust.md || { echo "specs/languages/rust.md missing"; exit 1; }
           test -f specs/languages/shell.md || { echo "specs/languages/shell.md missing"; exit 1; }
