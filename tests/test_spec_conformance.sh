@@ -63,19 +63,22 @@ if ! grep -q "Pureza Arquitetural do Domínio" "$SPEC_FILE" && ! grep -q "Pureza
   exit 1
 fi
 
-echo "[3/6] Validando especificações modulares por linguagem..."
-for lang in rust go python php shell javascript r; do
-  spec_path="${ROOT_DIR}/specs/languages/${lang}.md"
-  if [ ! -f "$spec_path" ]; then
-    echo "ERRO: Especificação de linguagem ausente: $spec_path"
-    exit 1
-  fi
-  if ! grep -qi "GOST-27" "$spec_path"; then
-    echo "ERRO: Regra GOST-27 não referenciada em $spec_path"
-    exit 1
-  fi
-done
-echo "  Todas as 7 linguagens canônicas presentes e com GOST-27 referenciado!"
+echo "[3/6] Validando agnosticismo de linguagem e apontamento canônico pro Kollontai..."
+# Migração gost#45 -> kollontai#50: a camada fundamental é agnóstica a linguagens;
+# as specs moram na camada tática (Kollontai, languages/<lang>.md).
+if [ -d "${ROOT_DIR}/specs/languages" ]; then
+  echo "ERRO: specs/languages/ local presente; specs de linguagem migraram pro Kollontai (gost#45)"
+  exit 1
+fi
+if ! grep -q "gost-profile-kollontai" "$SPEC_FILE"; then
+  echo "ERRO: Apontamento canônico pro Kollontai ausente em SPEC.md"
+  exit 1
+fi
+if ! grep -q "languages/<lang>.md" "$SPEC_FILE"; then
+  echo "ERRO: Apontamento languages/<lang>.md do Kollontai ausente em SPEC.md"
+  exit 1
+fi
+echo "  Camada fundamental agnóstica: sem specs locais; apontamento pro Kollontai presente!"
 
 echo "[4/6] Validando manifesto .gost/metadata.json..."
 python3 -c "
