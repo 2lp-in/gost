@@ -2,51 +2,35 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-RULES_FILE="${ROOT_DIR}/specs/rules.json"
+RULES_FILE="${ROOT_DIR}/specs/rules.toml"
+LEGACY_RULES_FILE="${ROOT_DIR}/specs/rules.json"
 SPEC_FILE="${ROOT_DIR}/SPEC.md"
 METADATA_FILE="${ROOT_DIR}/.gost/metadata.json"
 
-echo "★ Verificando conformidade da norma GOST v2.0.0 ★"
+echo "★ Verificando conformidade da norma GOST ★"
 
-echo "[1/6] Validando schema e regras determinísticas em specs/rules.json..."
+echo "[1/6] Validando catálogo único specs/rules.toml e aposentadoria do legado (#100)..."
+if [ -e "$LEGACY_RULES_FILE" ]; then
+  echo "ERRO: specs/rules.json legado ainda presente — catálogo concorrente aposentado pelo #100"
+  exit 1
+fi
 python3 -c "
-import json
-with open('$RULES_FILE', 'r', encoding='utf-8') as f:
-    data = json.load(f)
-assert data.get('version') == '2.0.0', f'Invalid version: {data.get(\"version\")}'
-assert 'waiver_policy' in data, 'Missing waiver_policy'
-assert data['waiver_policy'].get('require_ticket_id') is True, 'waiver require_ticket_id should be true'
+import tomllib
+with open('$RULES_FILE', 'rb') as f:
+    data = tomllib.load(f)
+rules = data.get('rules', {})
+for er in ['GOST-001', 'GOST-002', 'GOST-003', 'GOST-004', 'GOST-005']:
+    assert er in rules, f'Regra obrigatória ausente em rules.toml: {er}'
+assert rules['GOST-005'].get('name') == 'ZERO-BINARIES-IN-GIT', 'GOST-005 deve ser a regra de zero binários (unificação GOST-24 x GOST-005)'
+for rid, r in rules.items():
+    assert 'GOSTVER' not in r.get('script', ''), f'{rid} não pode exigir GOSTVER (proibido pelo §3.1)'
 
-expected_rules = [
-    'GOST-01-LICENSE',
-    'GOST-02-ANATOMY-ROOT',
-    'GOST-03-VERSION-SEMVER-SYNC',
-    'GOST-04-COMMIT-PHASE-TAG',
-    'GOST-04-A-CLOSE-RESOLUTION-REPORT',
-    'GOST-04-B-MAESTRO-SINGLE-ENTRYPOINT',
-    'GOST-05-BRANCH-AND-LOCAL-FIRST',
-    'GOST-06-CI-TEST-COVERAGE',
-    'GOST-07-STATIC-ZERO-WARNINGS',
-    'GOST-08-FORMAT-DETERMINISTIC',
-    'GOST-09-SITE-SECURITY-HEADERS',
-    'GOST-10-CI-HERMETIC-SINGLE-FILE',
-    'GOST-11-INTL-10-LANGUAGES-PARITY',
-    'GOST-12-BANNER-AND-OG-SYNC',
-    'GOST-13-XDG-AND-STREAMS-DISCIPLINE',
-    'GOST-14-CLI-AUTO-UPDATE-CONTRACT',
-    'GOST-15-OCI-CONTAINERS-AND-COMPOSE',
-    'GOST-20-SITE-TYPE-AND-SSOT-DOCS',
-    'GOST-24-ZERO-BINARIES-IN-GIT',
-    'GOST-25-REMOTES-AND-INBOX-QUARANTINE',
-    'GOST-26-METADATA-MANIFEST-SSOT',
-    'GOST-27-DDD-HEXAGONAL-PURITY'
-]
+with open('$SPEC_FILE', 'r', encoding='utf-8') as f:
+    spec = f.read()
+assert 'Zero Binários no Histórico Git (Regra \`GOST-005\`)' in spec, '§10.3 deve citar GOST-005'
+assert 'gost-ignore: GOST-005' in spec, 'exemplos de waiver do §14.2 devem citar GOST-005'
 
-ids = [r['id'] for r in data['rules']]
-for er in expected_rules:
-    assert er in ids, f'Regra obrigatória ausente em rules.json: {er}'
-
-print('  rules.json v2.0.0 validado com todas as 22 regras canônicas!')
+print('  rules.toml validado como catálogo único; rules.json aposentado; numeração unificada!')
 "
 
 echo "[2/6] Validando cláusulas no SPEC.md..."
