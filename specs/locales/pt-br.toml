@@ -58,3 +58,12 @@ description = "Repositórios com manifesto de código devem declarar job de cobe
 [rules.GOST-015.messages]
 ERR_COVERAGE_GATE_MISSING = "Job de cobertura com limiar legível por máquina ausente em .forgejo/workflows/ci.yml"
 ERR_COVERAGE_THRESHOLD_BELOW_90 = "Limiar de cobertura '{threshold}' abaixo do mínimo exigido de 90"
+
+[rules.GOST-010]
+description = "O VERSION deve ser uma versão SemVer válida e permanecer em sincronia com os manifestos de pacote (Cargo.toml, package.json, pyproject.toml), com o cabeçalho de release mais recente do CHANGELOG.md (Keep a Changelog) e com as tags de release (sem tag suja e sem tag à frente do VERSION)"
+[rules.GOST-010.messages]
+ERR_SYNC_VERSION_INVALID = "Arquivo VERSION ausente, vazio ou fora do SemVer 2.0.0"
+ERR_SYNC_MANIFEST_DIVERGENCE = "Versão do manifesto de pacote {file} diverge do VERSION"
+ERR_SYNC_CHANGELOG_FORMAT = "CHANGELOG.md ausente ou sem cabeçalho de release no formato Keep a Changelog (## [x.y.z])"
+ERR_SYNC_CHANGELOG_DIVERGENCE = "Cabeçalho de release mais recente do CHANGELOG.md diverge do VERSION"
+ERR_SYNC_TAG_DIVERGENCE = "Tag de release {tag} não é uma tag SemVer limpa ou há tag de release à frente do VERSION"
