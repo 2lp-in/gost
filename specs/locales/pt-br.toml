@@ -30,3 +30,13 @@ ERR_README_EMPTY = "Arquivo README.md está vazio"
 description = "Tolerância zero a arquivos binários compilados (.apk, .exe, .so, .bin, .dll, .dylib) versionados no git"
 [rules.GOST-005.messages]
 ERR_BINARY_IN_GIT = "Arquivo binário pré-compilado detectado no repositório git: {file}"
+
+[rules.GOST-008]
+description = "Repositórios que distribuem artefato devem ter o job canônico version-bump (branch curta chore/version-bump-* + PR, guarda anti-laço sobre o HEAD chore(version):, sem [skip ci], ERR_BUMP_PUSH em falha de entrega) e o portão de publicação que confere o artefato contra o VERSION com falha dura antes de qualquer upload"
+[rules.GOST-008.messages]
+ERR_BUMP_JOB_MISSING = "Nenhum workflow define o job canônico version-bump"
+ERR_BUMP_BRANCH_PATTERN = "O workflow do version-bump não referencia o padrão de branch curta chore/version-bump-*"
+ERR_BUMP_LOOP_GUARD = "O workflow do version-bump não tem a guarda anti-laço sobre o commit HEAD chore(version):"
+ERR_BUMP_SKIP_CI = "O workflow do version-bump usa [skip ci] como guarda anti-laço, o que é proibido"
+ERR_BUMP_PUSH_MISSING = "O workflow do version-bump não referencia ERR_BUMP_PUSH para falhas de entrega"
+ERR_PUBLISH_GATE_MISSING = "O workflow de publicação não confere o artefato contra o VERSION com falha dura (exit 1) antes do primeiro upload"
