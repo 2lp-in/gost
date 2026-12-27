@@ -30,3 +30,27 @@ ERR_README_EMPTY = "Arquivo README.md está vazio"
 description = "Tolerância zero a arquivos binários compilados (.apk, .exe, .so, .bin, .dll, .dylib) versionados no git"
 [rules.GOST-005.messages]
 ERR_BINARY_IN_GIT = "Arquivo binário pré-compilado detectado no repositório git: {file}"
+
+[rules.GOST-010]
+description = "O conteúdo do .gost/profile.toml deve declarar url, version, languages e locales, com versão SemVer puro e URL versionada do perfil"
+[rules.GOST-010.messages]
+ERR_PROFILE_FIELD_MISSING = "Campo '{field}' ausente em .gost/profile.toml"
+ERR_PROFILE_VERSION_INVALID = "Versão do perfil '{version}' não é SemVer puro (sem prefixo v, sem sufixo -dev)"
+ERR_PROFILE_URL_INVALID = "URL do perfil '{url}' não é a URL https versionada do perfil"
+
+[rules.GOST-011]
+description = "O documento normativo SPEC.md deve abrir com frontmatter YAML declarando standard, tier, version, locale, authority e published_at"
+[rules.GOST-011.messages]
+ERR_FRONTMATTER_MISSING = "Documento normativo SPEC.md não abre com frontmatter YAML"
+ERR_FRONTMATTER_FIELD_MISSING = "Campo de frontmatter '{field}' ausente em SPEC.md"
+
+[rules.GOST-012]
+description = "A raiz do repositório não pode conter arquivos legados ou avulsos proibidos pelo §3.1 (GOSTVER, .rules, .prettierrc, .eslintrc, compose.yml, docker-compose.*)"
+[rules.GOST-012.messages]
+ERR_ROOT_POLLUTION_FOUND = "Arquivo legado/avulso proibido encontrado na raiz do repositório: {file}"
+
+[rules.GOST-013]
+description = "O .editorconfig da raiz deve declarar charset = utf-8, end_of_line = lf, insert_final_newline = true e trim_trailing_whitespace = true na seção [*]"
+[rules.GOST-013.messages]
+ERR_EDITORCONFIG_MISSING = "Arquivo .editorconfig não encontrado na raiz"
+ERR_EDITORCONFIG_KEY_MISSING = "Chave canônica '{key}' ausente ou divergente no .editorconfig"
