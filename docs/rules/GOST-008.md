@@ -62,3 +62,14 @@ O motor de governança emite `[FAIL] GOST-008` com um dos códigos:
 ## Desativação Declarativa
 Somente pelo mecanismo de waivers auditados (§14.2), com ticket e
 motivo; agente de IA é proibido de criar ou editar waiver.
+
+## Numeração
+
+Esta regra foi especificada inicialmente como GOST-006 (ph3 do gost#91)
+e renumerada para **GOST-008** na ph6, pela régua da Lumen de
+2026-12-27: quem já ocupa um número o mantém, e a regra nova é quem
+renumera. Na conferência, GOST-006 já era a regra
+`WAIVER-TICKET-REFERENCE-REQUIRED` no catálogo compilado do avaliador
+(lunokhod) e `NO-DEBUG-TOKENS` na branch aberta do gost#95, e
+GOST-007 era `COVERAGE-GATE-IN-CI` na mesma branch — restando
+GOST-008 como o próximo número livre do catálogo.
