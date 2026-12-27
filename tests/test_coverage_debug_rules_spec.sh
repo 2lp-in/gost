@@ -95,6 +95,41 @@ clean = "fn main() { println!(\"ok\"); }"
 assert not any(t in clean for t in tokens), "codigo limpo nao pode acusar token"
 '
 
+
+check "7. [MUTAÇÃO] Mutante com limiar 80 no script da GOST-007 deve ser rejeitado" python3 -c '
+import tomllib
+with open("'$RULES_TOML'", "rb") as f:
+    s = tomllib.load(f)["rules"]["GOST-007"]["script"]
+mutant = s.replace("90", "80")
+assert "90" not in mutant and "80" in mutant, "mutante deveria trocar o limiar para 80"
+def threshold_of(script):
+    import re
+    m = re.search(r"<\s*(\d+)", script)
+    return int(m.group(1)) if m else None
+assert threshold_of(mutant) == 80, "limiar do mutante deveria ser lido como 80"
+assert threshold_of(s) == 90, "limiar canonico deveria ser lido como 90"
+'
+
+check "8. [MUTAÇÃO] Mutante sem console.log na varredura da GOST-006 deve ser rejeitado" python3 -c '
+import tomllib
+with open("'$RULES_TOML'", "rb") as f:
+    s = tomllib.load(f)["rules"]["GOST-006"]["script"]
+mutant = s.replace("console.log", "console_log")
+assert "console.log" not in mutant, "mutante deveria remover console.log da varredura"
+required = ["dbg!", "debugger;", "var_dump", "print_r", "console.log"]
+assert not all(tok in mutant for tok in required), "mutante incompleto deveria ser rejeitado"
+assert all(tok in s for tok in required), "varredura canonica deveria cobrir todos os tokens"
+'
+
+check "9. [MUTAÇÃO] Mutante com escopo root na GOST-007 deve ser rejeitado" python3 -c '
+import tomllib
+with open("'$RULES_TOML'", "rb") as f:
+    r = tomllib.load(f)["rules"]["GOST-007"]
+mutant = dict(r); mutant["scope"] = "root"
+assert mutant["scope"] != "project", "mutante de escopo deveria divergir do canonico"
+assert r["scope"] == "project", "escopo canonico da GOST-007 e project"
+'
+
 echo "================================================================="
 if [ "$FAIL" -gt 0 ]; then
     echo "💥 $FAIL TESTE(S) FALHARAM."
