@@ -33,3 +33,15 @@ O motor de governança emite `[FAIL] GOST-009` com um dos códigos:
 
 ## Desativação Declarativa
 Regras fundamentais de integridade não admitem desativação declarativa arbitrária; waiver segue o rito do §14.2 (ticket e motivo).
+
+## Numeração
+
+Esta regra foi especificada inicialmente como GOST-007 (ph3 do gost#94)
+e renumerada para **GOST-009** na ph6, pela régua da Lumen de
+2026-12-27: quem já ocupa um número o mantém, e a regra nova é quem
+renumera. Na conferência, GOST-006 já era a regra
+`WAIVER-TICKET-REFERENCE-REQUIRED` no catálogo compilado do avaliador
+(lunokhod), GOST-006/GOST-007 eram `NO-DEBUG-TOKENS` e
+`COVERAGE-GATE-IN-CI` na branch aberta do gost#95, e GOST-008 foi
+adotada pela regra do bump canônico do gost#91 ao pousar primeiro —
+restando GOST-009 como o próximo número livre do catálogo.
