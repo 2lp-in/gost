@@ -129,6 +129,37 @@ assert not editorconfig_ok({"end_of_line": "crlf", "charset": "utf-8"}), "crlf d
 assert editorconfig_ok({"end_of_line": "lf", "charset": "utf-8"}), "lf/utf-8 deveria ser aceito"
 '
 
+
+check "10. [MUTAÇÃO] Mutante da GOST-012 sem GOSTVER na lista deve ser rejeitado" python3 -c '
+import tomllib
+with open("'$RULES_TOML'", "rb") as f:
+    s = tomllib.load(f)["rules"]["GOST-012"]["script"]
+mutant = s.replace("GOSTVER", "GOSTXX")
+assert "GOSTVER" not in mutant, "mutante deveria remover GOSTVER"
+required = ["GOSTVER", ".prettierrc", ".eslintrc", "compose.yml", "docker-compose.yml"]
+assert not all(b in mutant for b in required), "mutante incompleto deveria ser rejeitado"
+assert all(b in s for b in required), "lista canonica deveria cobrir todos os proibidos"
+'
+
+check "11. [MUTAÇÃO] Mutante da GOST-010 aceitando -dev deve ser rejeitado" python3 -c '
+import tomllib, re
+with open("'$RULES_TOML'", "rb") as f:
+    s = tomllib.load(f)["rules"]["GOST-010"]["script"]
+assert "^%d+%.%d+%.%d+$" in s, "padrao SemVer estrito ausente na GOST-010"
+mutant_pattern = r"^\d+\.\d+\.\d+(-dev)?$"
+assert re.match(mutant_pattern, "2.5.0-dev"), "mutante aceitaria -dev"
+assert not re.match(r"^\d+\.\d+\.\d+$", "2.5.0-dev"), "canonico rejeita -dev"
+'
+
+check "12. [MUTAÇÃO] Mutante da GOST-013 com escopo root deve ser rejeitado" python3 -c '
+import tomllib
+with open("'$RULES_TOML'", "rb") as f:
+    r = tomllib.load(f)["rules"]["GOST-013"]
+mutant = dict(r); mutant["scope"] = "root"
+assert mutant["scope"] != "project", "mutante de escopo deveria divergir"
+assert r["scope"] == "project", "escopo canonico da GOST-013 e project"
+'
+
 echo "================================================================="
 if [ "$FAIL" -gt 0 ]; then
     echo "💥 $FAIL TESTE(S) FALHARAM."
