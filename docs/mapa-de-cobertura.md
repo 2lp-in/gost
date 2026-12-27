@@ -223,3 +223,9 @@ Estado conferido ao publicar este mapa como documento permanente (gost#92). As t
 7. **Fronteira e operação (GOST §15, GOSPLAN §5, Lilya §6/§7).** `no_push` só é aplicado como efeito colateral do `inbox accept`; conteinerização universal de serviços, rede unidirecional e topologia de deploy não têm auditoria nenhuma. Exige mecanismo novo (auditoria de topologia/infra), não só regra de repo.
 8. **Contratos e pinagens (GOSPLAN §6, Kollontai §3, GOST §13.1).** Snapshot de consumidor + `deny_unknown_fields`, OpenAPI 3.1 type-first de verdade, toolchain pinada (Dioxus 0.8), XDG/`NO_COLOR` — mecânicos, de risco médio, hoje inteiramente no honor system.
 9. **Higiene dos próprios catálogos (transversal).** `.gost/rules.toml` compilados defasados em severidade (Kollontai/Lilya), GOSPLAN sem `.gost/rules.toml`, `rules.json` legado concorrente e autocontraditório no repo da GOST, numeração GOST-005 × GOST-24 para a mesma regra. Sem sanear isto, cada conversão nova nasce sobre base ambígua.
+
+---
+
+## Registro de publicação
+
+Publicado em 2026-12-27 pelo ciclo do gost#92 (membro 1 do agregador gost#90), como documento permanente deste repositório. Atualizações de estado posteriores a esta publicação vivem na seção *Atualização de publicação* deste documento e no agregador gost#90 — as tabelas da linha de base não são reescritas.
