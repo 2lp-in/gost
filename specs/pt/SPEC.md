@@ -549,6 +549,8 @@ Aplicações devem respeitar `$XDG_CONFIG_HOME`, `$XDG_DATA_HOME`, `$XDG_STATE_H
 
 ### 14.1 Herança em Cascata de Perfis e `.gost/profile.toml`
 Repositórios declaram a URL base, versão imutável e linguagens do perfil folha em `.gost/profile.toml` (`url`, `version`, `languages`, `locales`). Perfis derivados (`{base_url}/{version}/RULES.md`) especializam e complementam a norma central em ordem hierárquica de precedência através do bloco `inherits_from` (ou diretiva `extends`) apontando exclusivamente para URLs versionadas.
+* **Agnosticismo de linguagem da camada fundamental:** esta norma fundamental **não** hospeda especificações de linguagem. As specs de linguagem são normas da camada tática, com casa canônica no perfil **Kollontai** (`languages/<lang>.md` no repositório `lumen/gost-profile-kollontai`), publicadas sob `https://kollontai.2lp.in/{versão}/languages/<lang>.md`. Perfis operacionais (ex.: Lilya) herdam as specs da Kollontai, aplicando overrides apenas quando necessário (migração decidida no ticket `lumen/gost#45`, recepção em `lumen/gost-profile-kollontai#50`).
+
 
 ### 14.2 Mecanismo de Waivers Auditados
 O waiver é o mecanismo de exceção **individual** desta norma: dispensa uma regra para um caso concreto, mediante decisão registrada em ticket. É um freio cognitivo deliberado — a sua função é tornar a dispensa uma decisão consciente e auditável, jamais um atalho silencioso. Não se confunde com as exceções **gerais** escritas na própria norma (ex.: §5.1, Cláusula 7), que valem para todos os casos enquadrados sem ticket específico.
