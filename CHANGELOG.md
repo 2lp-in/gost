@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.7.3] - 2026-12-27
+
+### Documentation
+- **norma:** paridade da SPEC no espelho specs/pt (contrato de encadeamento) (ref #113 - ph8)
+- **norma:** §10.9 — manifesto ci_ready como gatilho único, notify com OIDC e Kombinat como passo derradeiro (ref #113 - ph3)
+
+### Maintenance
+- **release:** v1.7.2 — selo da cascata GOST 3.3.0 (ref #106)' (#108) from chore/release-v1-7-2 into main
+
 ## [1.7.2] - 2026-12-21
 
 ### Documentation
