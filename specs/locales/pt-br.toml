@@ -47,3 +47,14 @@ ERR_COMMIT_WITHOUT_TICKET_REF = "Commit sem referência a ticket no cabeçalho: 
 ERR_PHASE_MARKER_INVALID = "Commit com marcador de fase malformado: {commit}"
 ERR_PHASE9_REPORT_TOO_SHORT = "Commit de fechamento ph9 com laudo de menos de 15 linhas de corpo: {commit}"
 ERR_PHASE9_REPORT_SECTIONS_MISSING = "Commit de fechamento ph9 sem uma das quatro seções do laudo da GOSPLAN-003: {commit}"
+
+[rules.GOST-014]
+description = "Nenhum token de depuração (dbg!, debugger;, var_dump, dd(), print_r, console.log) pode permanecer em arquivo de código final"
+[rules.GOST-014.messages]
+ERR_DEBUG_TOKEN_FOUND = "Token de depuração '{token}' encontrado em arquivo de código final: {file}"
+
+[rules.GOST-015]
+description = "Repositórios com manifesto de código devem declarar job de cobertura na esteira hermética com limiar legível por máquina de no mínimo 90%"
+[rules.GOST-015.messages]
+ERR_COVERAGE_GATE_MISSING = "Job de cobertura com limiar legível por máquina ausente em .forgejo/workflows/ci.yml"
+ERR_COVERAGE_THRESHOLD_BELOW_90 = "Limiar de cobertura '{threshold}' abaixo do mínimo exigido de 90"
