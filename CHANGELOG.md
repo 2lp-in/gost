@@ -19,7 +19,7 @@
 - **catalog:** teste de especificacao das regras GOST-006 e GOST-007 (cobertura e depuracao) (ref #95 - ph4)
 
 ### Maintenance
-- **catalog:** renumerar regras do #95 para GOST-008 e GOST-009 e atualizar o teste do catalogo (ref #95 - ph8)
+- **catalog:** renumerar regras do #95 para GOST-014 e GOST-015 e atualizar o teste do catalogo (ref #95 - ph8)
 - §10 aderente à realidade: ci_ready, OIDC e passo derradeiro (closes #113 - ph9)' (#114) from docs/113-10-aderente-a-realidade-notify-ci-ready-com-oidc-gossnab-como-informac into main
 - remontar .gost/ na cascata 3.3.0/1.3.0/2.5.0/2.5.0 (ref #106)' (#110) from chore/106-remontar-gost-cascata-2-5-0 into main
 - remontar .gost/ na cadeia 3.3.0/1.3.0/2.5.0/2.5.0 via cccp profile assemble (ref #106) (ref #106)
