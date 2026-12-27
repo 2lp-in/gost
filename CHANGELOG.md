@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.8.0] - 2026-12-27
+
+### Documentation
+- **norma:** paridade da SPEC no espelho specs/pt (contrato de encadeamento) (ref #112 - ph8)
+- **norma:** §5.1 cláusula 6: agrupamento único das exceções ao ciclo com vermelho e a classe de isenção do aceite sobre comportamento já entregue (ref #112 - ph3)
+
 ## [1.7.3] - 2026-12-27
 
 ### Documentation
