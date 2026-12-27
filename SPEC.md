@@ -81,7 +81,7 @@ O ordenamento regulatório do ecossistema estrutura-se em quatro esferas subordi
 
 ### 2.5 Anatomia Documental e Frontmatter Canônico
 Todo documento normativo DEVE ser redigido em Markdown UTF-8 com Frontmatter YAML obrigatório em inglês declarando:
-`standard`, `tier`, `version`, `locale`, `authority`, `published_at` e o bloco `inherits_from` com `base_url` canônica apontando para o portal público (`https://<norma>.2lp.in/<versao>/`).
+`standard`, `tier`, `version`, `locale`, `authority`, `published_at` e o bloco `inherits_from` com `base_url` canônica apontando para o portal público (`https://<norma>.2lp.in/<versao>/`). A presença e a completude desse frontmatter nos documentos normativos são conferidas mecanicamente pela regra `GOST-011` (escopo `project`).
 
 ### 2.6 Arquétipos por Porte: Yoju, Honju e Daikaju
 
@@ -195,7 +195,7 @@ Todo repositório GOST **DEVE** conter em sua raiz a seguinte estrutura mínima 
 ```
 
 ### 3.1 Proibição de Poluição na Raiz
-É terminantemente proibida a presença de arquivos legados (`GOSTVER`, `.rules/`), arquivos avulsos de linters (`.prettierrc`, `.prettierrc.json`, `.eslintrc`, `.eslintrc.js`) ou arquivos de orquestração legados (`compose.yml`, `docker-compose.yml`, `docker-compose.yaml`). Arquivos de configuração devem residir em subdiretórios apropriados (`.gost/`) ou aderir estritamente aos nomes canônicos (`compose.yaml`).
+É terminantemente proibida a presença de arquivos legados (`GOSTVER`, `.rules/`), arquivos avulsos de linters (`.prettierrc`, `.prettierrc.json`, `.eslintrc`, `.eslintrc.js`) ou arquivos de orquestração legados (`compose.yml`, `docker-compose.yml`, `docker-compose.yaml`). Arquivos de configuração devem residir em subdiretórios apropriados (`.gost/`) ou aderir estritamente aos nomes canônicos (`compose.yaml`). A ausência dos arquivos proibidos nesta seção é conferida mecanicamente pela regra `GOST-012` (escopo `project`), que falha com `ERR_ROOT_POLLUTION_FOUND` ao encontrar qualquer um deles na raiz.
 
 ### 3.2 Manifesto Canônico de Metadados (`.gost/metadata.json` — Regra `GOST-26`)
 O arquivo `.gost/metadata.json` é a autoridade central (SSOT) para identidade, vitrine e catálogos:
@@ -402,7 +402,7 @@ Na Fase 7 local, as ferramentas de teste de mutação devem operar restritas ao 
 Linters e analisadores estáticos devem operar com severidade máxima (ex: `-D warnings`). Avisos são tratados como erros fatais e bloqueiam a integração. É proibida a permanência de tokens de depuração (`dbg!`, `debugger;`, `var_dump`, `dd()`, `print_r`) em código final.
 
 ### 8.2 Formatação Determinística e `.editorconfig`
-Todo projeto deve adotar um formatador oficial determinístico verificado com flags `--check`. O arquivo `.editorconfig` é obrigatório na raiz e padroniza UTF-8, LF, newline final e remoção de espaços em branco.
+Todo projeto deve adotar um formatador oficial determinístico verificado com flags `--check`. O arquivo `.editorconfig` é obrigatório na raiz e padroniza UTF-8, LF, newline final e remoção de espaços em branco. O conteúdo mínimo (`charset = utf-8`, `end_of_line = lf`, `insert_final_newline = true`, `trim_trailing_whitespace = true` na seção `[*]`) é conferido mecanicamente pela regra `GOST-013` (escopo `project`).
 
 ---
 
@@ -547,7 +547,7 @@ Aplicações devem respeitar `$XDG_CONFIG_HOME`, `$XDG_DATA_HOME`, `$XDG_STATE_H
 ## 14. Perfis de Implementação e Política de Waivers
 
 ### 14.1 Herança em Cascata de Perfis e `.gost/profile.toml`
-Repositórios declaram a URL base, versão imutável e linguagens do perfil folha em `.gost/profile.toml` (`url`, `version`, `languages`, `locales`). Perfis derivados (`{base_url}/{version}/RULES.md`) especializam e complementam a norma central em ordem hierárquica de precedência através do bloco `inherits_from` (ou diretiva `extends`) apontando exclusivamente para URLs versionadas.
+Repositórios declaram a URL base, versão imutável e linguagens do perfil folha em `.gost/profile.toml` (`url`, `version`, `languages`, `locales`). O conteúdo do manifesto — os quatro campos presentes, `version` em SemVer sem prefixo `v` e sem sufixo `-dev`, `url` versionada coerente com a cascata — é conferido mecanicamente pela regra `GOST-010` (escopo `project`), complementar à GOST-001, que confere apenas existência e não-vacuidade. Perfis derivados (`{base_url}/{version}/RULES.md`) especializam e complementam a norma central em ordem hierárquica de precedência através do bloco `inherits_from` (ou diretiva `extends`) apontando exclusivamente para URLs versionadas.
 
 ### 14.2 Mecanismo de Waivers Auditados
 O waiver é o mecanismo de exceção **individual** desta norma: dispensa uma regra para um caso concreto, mediante decisão registrada em ticket. É um freio cognitivo deliberado — a sua função é tornar a dispensa uma decisão consciente e auditável, jamais um atalho silencioso. Não se confunde com as exceções **gerais** escritas na própria norma (ex.: §5.1, Cláusula 7), que valem para todos os casos enquadrados sem ticket específico.
