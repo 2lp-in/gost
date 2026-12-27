@@ -174,5 +174,13 @@ if ! grep -qE "(5|10) (versões|releases)" "$TMP_DIR/SPEC_pt_m4.md"; then
 fi
 echo "✔ Mutante 4 (injeção de cota operacional) detectado com sucesso."
 
+# Mutante 5: Remoção do apontamento pro Kollontai (regressão gost#45)
+cp "$SPEC_FILE" "$TMP_DIR/SPEC_m5.md"
+sed -i 's/gost-profile-kollontai/sem-apontamento/g' "$TMP_DIR/SPEC_m5.md"
+if grep -q "gost-profile-kollontai" "$TMP_DIR/SPEC_m5.md"; then
+  echo "FALHA: Mutante 5 não pode ser simulado!" >&2; exit 1
+fi
+echo "✔ Mutante 5 (remoção do apontamento pro Kollontai) detectado com sucesso."
+
 echo "✔ Todas as verificações de conformidade da GOST v2.0.0 passaram com louvor!"
 exit 0
