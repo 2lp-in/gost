@@ -79,7 +79,7 @@ with open("'$RULES_TOML'", "rb") as f:
 with open("'$LOCALES_PT_BR'", "rb") as f:
     loc = tomllib.load(f).get("rules", {})
 
-assert len(loc) == 7, f"Locales pt-br deve ter 7 regras, obtido: {len(loc)}"
+assert len(loc) == 9, f"Locales pt-br deve ter 9 regras, obtido: {len(loc)}"
 for rule_id in canon.keys():
     assert rule_id in loc, f"Regra {rule_id} ausente em locales/pt-br.toml"
     assert "description" in loc[rule_id], f"description ausente em {rule_id} (pt-br)"
