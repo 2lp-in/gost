@@ -1,4 +1,4 @@
-# GOST-007 — PHASE-HISTORY-AUDIT
+# GOST-009 — PHASE-HISTORY-AUDIT
 
 ## Severidade
 `ERROR` (Bloqueante)
@@ -20,7 +20,7 @@ Para cada commit não-merge da janela, a regra exige:
 - **Commits de release/bump da esteira** (`chore(release):`, `chore(version):`): produzidos pelo job canônico de bump (§4.1), sem ticket por desenho.
 
 ## Caso Prático de Erro
-O motor de governança emite `[FAIL] GOST-007` com um dos códigos:
+O motor de governança emite `[FAIL] GOST-009` com um dos códigos:
 - `ERR_COMMIT_WITHOUT_TICKET_REF` — commit sem referência a ticket no cabeçalho;
 - `ERR_PHASE_MARKER_INVALID` — marcador `- ph` fora das formas canônicas;
 - `ERR_PHASE9_REPORT_TOO_SHORT` — laudo ph9 com menos de 15 linhas de corpo;
