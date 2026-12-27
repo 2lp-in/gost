@@ -228,3 +228,10 @@ ERR_COMMIT_WITHOUT_TICKET_REF = "Commit without a ticket reference in its header
 ERR_PHASE_MARKER_INVALID = "Commit with a malformed phase marker: {commit}"
 ERR_PHASE9_REPORT_TOO_SHORT = "ph9 closing commit with a report shorter than 15 body lines: {commit}"
 ERR_PHASE9_REPORT_SECTIONS_MISSING = "ph9 closing commit missing one of the four GOSPLAN-003 report sections: {commit}"
+
+[rules.GOST-014.messages]
+ERR_DEBUG_TOKEN_FOUND = "Debug token '{token}' found in final code file: {file}"
+
+[rules.GOST-015.messages]
+ERR_COVERAGE_GATE_MISSING = "Coverage job with a machine-readable threshold is missing from .forgejo/workflows/ci.yml"
+ERR_COVERAGE_THRESHOLD_BELOW_90 = "Coverage threshold '{threshold}' is below the required minimum of 90"
