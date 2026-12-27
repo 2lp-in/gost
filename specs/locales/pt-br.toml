@@ -40,3 +40,10 @@ ERR_BUMP_LOOP_GUARD = "O workflow do version-bump não tem a guarda anti-laço s
 ERR_BUMP_SKIP_CI = "O workflow do version-bump usa [skip ci] como guarda anti-laço, o que é proibido"
 ERR_BUMP_PUSH_MISSING = "O workflow do version-bump não referencia ERR_BUMP_PUSH para falhas de entrega"
 ERR_PUBLISH_GATE_MISSING = "O workflow de publicação não confere o artefato contra o VERSION com falha dura (exit 1) antes do primeiro upload"
+[rules.GOST-009]
+description = "Auditoria de histórico git sobre os 50 commits mais recentes: todo commit não-merge e não-release deve referenciar um ticket, os marcadores de fase devem ser bem-formados e os commits de fechamento ph9 devem trazer o laudo completo da GOSPLAN-003 (4 seções, no mínimo 15 linhas de corpo)"
+[rules.GOST-009.messages]
+ERR_COMMIT_WITHOUT_TICKET_REF = "Commit sem referência a ticket no cabeçalho: {commit}"
+ERR_PHASE_MARKER_INVALID = "Commit com marcador de fase malformado: {commit}"
+ERR_PHASE9_REPORT_TOO_SHORT = "Commit de fechamento ph9 com laudo de menos de 15 linhas de corpo: {commit}"
+ERR_PHASE9_REPORT_SECTIONS_MISSING = "Commit de fechamento ph9 sem uma das quatro seções do laudo da GOSPLAN-003: {commit}"

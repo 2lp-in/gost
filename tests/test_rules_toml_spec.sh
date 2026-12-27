@@ -31,7 +31,7 @@ echo "================================================================="
 check "1. Verificando existência de specs/rules.toml" test -f "$RULES_TOML"
 check "2. Verificando existência de specs/locales/pt-br.toml" test -f "$LOCALES_PT_BR"
 
-check "3. Verificando identificadores estritamente tridigitais, 5 axiomas fundamentais e a regra GOST-008" python3 -c '
+check "3. Verificando identificadores estritamente tridigitais, 5 axiomas fundamentais e as regras GOST-008 e GOST-009" python3 -c '
 import re
 import tomllib
 
@@ -46,9 +46,10 @@ expected_names = {
     "GOST-004": "README-FILE-REQUIRED",
     "GOST-005": "ZERO-BINARIES-IN-GIT",
     "GOST-008": "CANONICAL-VERSION-BUMP-JOB",
+    "GOST-009": "PHASE-HISTORY-AUDIT",
 }
 
-assert len(rules) == 6, f"Contagem deve ser estritamente 6 regras (5 fundamentais + GOST-008), obtido: {len(rules)}"
+assert len(rules) == 7, f"Contagem deve ser estritamente 7 regras (5 fundamentais + GOST-008 + GOST-009), obtido: {len(rules)}"
 for expected_id, expected_name in expected_names.items():
     assert expected_id in rules, f"Regra fundamental {expected_id} ausente"
     rule = rules[expected_id]
@@ -76,7 +77,7 @@ with open("'$RULES_TOML'", "rb") as f:
 with open("'$LOCALES_PT_BR'", "rb") as f:
     loc = tomllib.load(f).get("rules", {})
 
-assert len(loc) == 6, f"Locales pt-br deve ter 6 regras, obtido: {len(loc)}"
+assert len(loc) == 7, f"Locales pt-br deve ter 7 regras, obtido: {len(loc)}"
 for rule_id in canon.keys():
     assert rule_id in loc, f"Regra {rule_id} ausente em locales/pt-br.toml"
     assert "description" in loc[rule_id], f"description ausente em {rule_id} (pt-br)"
