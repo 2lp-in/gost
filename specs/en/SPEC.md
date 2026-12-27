@@ -456,13 +456,13 @@ A waiver is this standard's **individual** exception mechanism: it waives a rule
 
 **Example of a valid waiver:**
 ```text
-gost-ignore: GOST-24 (ticket #123 - fixture binary generated at build time and removed before release)
+gost-ignore: GOST-005 (ticket #123 - fixture binary generated at build time and removed before release)
 ```
 **Example of an invalid (nonexistent) waiver:**
 ```text
-gost-ignore: GOST-24
+gost-ignore: GOST-005
 ```
-Without a ticket reference and a reason, the directive above produces no effect: rule `GOST-24` applies in full.
+Without a ticket reference and a reason, the directive above produces no effect: rule `GOST-005` applies in full.
 
 ---
 
