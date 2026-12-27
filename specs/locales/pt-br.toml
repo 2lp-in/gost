@@ -31,9 +31,9 @@ description = "Tolerância zero a arquivos binários compilados (.apk, .exe, .so
 [rules.GOST-005.messages]
 ERR_BINARY_IN_GIT = "Arquivo binário pré-compilado detectado no repositório git: {file}"
 
-[rules.GOST-010]
+[rules.GOST-016]
 description = "O conteúdo do .gost/profile.toml deve declarar url, version, languages e locales, com versão SemVer puro e URL versionada do perfil"
-[rules.GOST-010.messages]
+[rules.GOST-016.messages]
 ERR_PROFILE_FIELD_MISSING = "Campo '{field}' ausente em .gost/profile.toml"
 ERR_PROFILE_VERSION_INVALID = "Versão do perfil '{version}' não é SemVer puro (sem prefixo v, sem sufixo -dev)"
 ERR_PROFILE_URL_INVALID = "URL do perfil '{url}' não é a URL https versionada do perfil"

@@ -25,22 +25,22 @@ check() {
 }
 
 echo "================================================================="
-echo "🧪 [TESTE] Auditoria GOST-010..013 — conteudo da anatomia (#98)"
+echo "🧪 [TESTE] Auditoria GOST-011..013 e GOST-016 — conteudo da anatomia (#98)"
 echo "================================================================="
 
-check "1. GOST-010 PROFILE-TOML-CONTENT presente, escopo project, campos do profile" python3 -c '
+check "1. GOST-016 PROFILE-TOML-CONTENT presente, escopo project, campos do profile" python3 -c '
 import tomllib
 with open("'$RULES_TOML'", "rb") as f:
     rules = tomllib.load(f).get("rules", {})
-assert "GOST-010" in rules, "GOST-010 ausente do catalogo"
-r = rules["GOST-010"]
+assert "GOST-016" in rules, "GOST-016 ausente do catalogo"
+r = rules["GOST-016"]
 assert r.get("name") == "PROFILE-TOML-CONTENT", r.get("name")
 assert r.get("scope") == "project", r.get("scope")
 assert r.get("severity") == "error", r.get("severity")
 s = r.get("script", "")
 for field in ["url", "version", "languages", "locales"]:
-    assert field in s, f"campo {field} fora da conferencia da GOST-010"
-assert "gost.parse_toml" in s, "GOST-010 deve usar gost.parse_toml"
+    assert field in s, f"campo {field} fora da conferencia da GOST-016"
+assert "gost.parse_toml" in s, "GOST-016 deve usar gost.parse_toml"
 msgs = r.get("messages", {})
 for code in ["ERR_PROFILE_FIELD_MISSING", "ERR_PROFILE_VERSION_INVALID"]:
     assert code in msgs, f"{code} ausente"
@@ -90,20 +90,20 @@ assert ".editorconfig" in s, "GOST-013 deve inspecionar .editorconfig"
 assert "ERR_EDITORCONFIG_MISSING" in r.get("messages", {}), "ERR_EDITORCONFIG_MISSING ausente"
 '
 
-check "5. Paridade pt-br para GOST-010 a GOST-013" python3 -c '
+check "5. Paridade pt-br para GOST-011 a GOST-013 e GOST-016" python3 -c '
 import tomllib
 with open("'$LOCALES_PT_BR'", "rb") as f:
     loc = tomllib.load(f).get("rules", {})
-for rid in ["GOST-010", "GOST-011", "GOST-012", "GOST-013"]:
+for rid in ["GOST-016", "GOST-011", "GOST-012", "GOST-013"]:
     assert rid in loc, f"{rid} ausente em locales/pt-br.toml"
     assert "description" in loc[rid], f"description ausente em {rid} (pt-br)"
     assert loc[rid].get("messages"), f"messages ausentes em {rid} (pt-br)"
 '
 
-check "6. SPEC nomeia as regras GOST-010 a GOST-013" python3 -c '
+check "6. SPEC nomeia as regras GOST-011 a GOST-013 e GOST-016" python3 -c '
 with open("'$ROOT_DIR'/SPEC.md", encoding="utf-8") as f:
     spec = f.read()
-for rid in ["GOST-010", "GOST-011", "GOST-012", "GOST-013"]:
+for rid in ["GOST-016", "GOST-011", "GOST-012", "GOST-013"]:
     assert rid in spec, f"{rid} nao normatizada na SPEC"
 '
 
@@ -141,11 +141,11 @@ assert not all(b in mutant for b in required), "mutante incompleto deveria ser r
 assert all(b in s for b in required), "lista canonica deveria cobrir todos os proibidos"
 '
 
-check "11. [MUTAÇÃO] Mutante da GOST-010 aceitando -dev deve ser rejeitado" python3 -c '
+check "11. [MUTAÇÃO] Mutante da GOST-016 aceitando -dev deve ser rejeitado" python3 -c '
 import tomllib, re
 with open("'$RULES_TOML'", "rb") as f:
-    s = tomllib.load(f)["rules"]["GOST-010"]["script"]
-assert "^%d+%.%d+%.%d+$" in s, "padrao SemVer estrito ausente na GOST-010"
+    s = tomllib.load(f)["rules"]["GOST-016"]["script"]
+assert "^%d+%.%d+%.%d+$" in s, "padrao SemVer estrito ausente na GOST-016"
 mutant_pattern = r"^\d+\.\d+\.\d+(-dev)?$"
 assert re.match(mutant_pattern, "2.5.0-dev"), "mutante aceitaria -dev"
 assert not re.match(r"^\d+\.\d+\.\d+$", "2.5.0-dev"), "canonico rejeita -dev"

@@ -3,21 +3,21 @@
 ## [1.8.0] - 2026-12-27
 
 ### Features
-- **catalog:** regras GOST-010 a GOST-013 no catalogo e paridade pt-br (ref #98 - ph5)
+- **catalog:** regras GOST-011 a GOST-013 e GOST-016 no catalogo e paridade pt-br (ref #98 - ph5)
 
 ### Documentation
-- **catalog:** documentacao individual das regras GOST-010 a GOST-013 (ref #98 - ph3)
-- **catalog:** norma nomeia as regras GOST-010 a GOST-013 de conteudo da anatomia (ref #98 - ph3)
+- **catalog:** documentacao individual das regras GOST-011 a GOST-013 e GOST-016 (ref #98 - ph3)
+- **catalog:** norma nomeia as regras GOST-011 a GOST-013 e GOST-016 de conteudo da anatomia (ref #98 - ph3)
 - §10 aderente à realidade: ci_ready, OIDC e passo derradeiro (closes #113 - ph9)
 - **norma:** paridade da SPEC no espelho specs/pt (contrato de encadeamento) (ref #113 - ph8)
 - **norma:** §10.9 — manifesto ci_ready como gatilho único, notify com OIDC e Kombinat como passo derradeiro (ref #113 - ph3)
 
 ### Testing
-- **catalog:** mutantes de lista proibida, SemVer e escopo das regras GOST-010 a GOST-013 (ref #98 - ph7)
-- **catalog:** teste de especificacao das regras GOST-010 a GOST-013 de conteudo da anatomia (ref #98 - ph4)
+- **catalog:** mutantes de lista proibida, SemVer e escopo das regras GOST-011 a GOST-013 e GOST-016 (ref #98 - ph7)
+- **catalog:** teste de especificacao das regras GOST-011 a GOST-013 e GOST-016 de conteudo da anatomia (ref #98 - ph4)
 
 ### Maintenance
-- **catalog:** atualizar o teste do catalogo para as regras GOST-010 a GOST-013 (ref #98 - ph8)
+- **catalog:** atualizar o teste do catalogo para as regras GOST-011 a GOST-013 e GOST-016 (ref #98 - ph8)
 - §10 aderente à realidade: ci_ready, OIDC e passo derradeiro (closes #113 - ph9)' (#114) from docs/113-10-aderente-a-realidade-notify-ci-ready-com-oidc-gossnab-como-informac into main
 - remontar .gost/ na cascata 3.3.0/1.3.0/2.5.0/2.5.0 (ref #106)' (#110) from chore/106-remontar-gost-cascata-2-5-0 into main
 - remontar .gost/ na cadeia 3.3.0/1.3.0/2.5.0/2.5.0 via cccp profile assemble (ref #106) (ref #106)

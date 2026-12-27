@@ -31,7 +31,7 @@ echo "================================================================="
 check "1. Verificando existência de specs/rules.toml" test -f "$RULES_TOML"
 check "2. Verificando existência de specs/locales/pt-br.toml" test -f "$LOCALES_PT_BR"
 
-check "3. Verificando identificadores estritamente tridigitais, 5 axiomas fundamentais e regras GOST-010..013" python3 -c '
+check "3. Verificando identificadores estritamente tridigitais, 5 axiomas fundamentais e regras GOST-011..013 e GOST-016" python3 -c '
 import re
 import tomllib
 
@@ -45,13 +45,13 @@ expected_names = {
     "GOST-003": "VERSION-SEMVER-SYNTAX",
     "GOST-004": "README-FILE-REQUIRED",
     "GOST-005": "ZERO-BINARIES-IN-GIT",
-    "GOST-010": "PROFILE-TOML-CONTENT",
+    "GOST-016": "PROFILE-TOML-CONTENT",
     "GOST-011": "NORMATIVE-FRONTMATTER",
     "GOST-012": "CLEAN-ROOT",
     "GOST-013": "EDITORCONFIG-CONTENT",
 }
 
-assert len(rules) == 9, f"Contagem deve ser 9 regras (5 fundamentais + GOST-010..013 do #98 nesta branch), obtido: {len(rules)}"
+assert len(rules) == 9, f"Contagem deve ser 9 regras (5 fundamentais + GOST-011..013 e GOST-016 do #98 nesta branch), obtido: {len(rules)}"
 for expected_id, expected_name in expected_names.items():
     assert expected_id in rules, f"Regra fundamental {expected_id} ausente"
     rule = rules[expected_id]
@@ -100,7 +100,7 @@ assert "gost." not in script, "Deveria detectar ausência de gost.*"
 
 # Teste de mutação: Catálogo com regra extra não fundamental deve falhar
 check "7. [MUTAÇÃO] Testando sensibilidade a inclusão de regra tática espúria" python3 -c '
-sample_rules = {"GOST-001": {}, "GOST-002": {}, "GOST-003": {}, "GOST-004": {}, "GOST-005": {}, "GOST-010": {}, "GOST-011": {}, "GOST-012": {}, "GOST-013": {}, "GOST-014": {}}
+sample_rules = {"GOST-001": {}, "GOST-002": {}, "GOST-003": {}, "GOST-004": {}, "GOST-005": {}, "GOST-016": {}, "GOST-011": {}, "GOST-012": {}, "GOST-013": {}, "GOST-014": {}}
 assert len(sample_rules) != 9, "Deveria detectar violação da contagem canônica de 9 regras"
 '
 

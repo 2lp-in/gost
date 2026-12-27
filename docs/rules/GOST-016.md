@@ -1,4 +1,4 @@
-# GOST-010 — PROFILE-TOML-CONTENT
+# GOST-016 — PROFILE-TOML-CONTENT
 
 ## Severidade
 `ERROR` (Bloqueante)
@@ -10,7 +10,7 @@
 O `.gost/profile.toml` deve declarar `url`, `version`, `languages` e `locales` (§14.1), com `version` em SemVer sem prefixo `v` e sem sufixo `-dev`, e `url` apontando para o portal versionado do perfil. A GOST-001 confere só existência e não-vacuidade; esta regra confere o conteúdo.
 
 ## Caso Prático de Erro
-O motor de governança emite `[FAIL] GOST-010` com `ERR_PROFILE_FIELD_MISSING` quando um dos quatro campos está ausente, `ERR_PROFILE_VERSION_INVALID` quando a versão foge do formato, ou `ERR_PROFILE_URL_INVALID` quando a URL não é a do portal versionado.
+O motor de governança emite `[FAIL] GOST-016` com `ERR_PROFILE_FIELD_MISSING` quando um dos quatro campos está ausente, `ERR_PROFILE_VERSION_INVALID` quando a versão foge do formato, ou `ERR_PROFILE_URL_INVALID` quando a URL não é a do portal versionado.
 
 ## Como Resolver
 1. Complete o campo ausente no `.gost/profile.toml` apontado na mensagem.

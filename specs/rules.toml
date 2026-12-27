@@ -109,11 +109,11 @@ return true
 [rules.GOST-005.messages]
 ERR_BINARY_IN_GIT = "Pre-compiled binary file detected in git repository: {file}"
 
-[rules.GOST-010]
+[rules.GOST-016]
 name = "PROFILE-TOML-CONTENT"
 severity = "error"
 scope = "project"
-docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-010"
+docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-016"
 description = "The .gost/profile.toml content must declare url, version, languages and locales, with a plain SemVer version and a versioned profile URL"
 script = '''
 if not gost.file_exists(".gost/profile.toml") then
@@ -138,7 +138,7 @@ if not url:match("^https://") then
 end
 return true
 '''
-[rules.GOST-010.messages]
+[rules.GOST-016.messages]
 ERR_PROFILE_FIELD_MISSING = "Field '{field}' is missing from .gost/profile.toml"
 ERR_PROFILE_VERSION_INVALID = "Profile version '{version}' is not plain SemVer (no v prefix, no -dev suffix)"
 ERR_PROFILE_URL_INVALID = "Profile url '{url}' is not a versioned https profile URL"
