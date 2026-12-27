@@ -23,7 +23,11 @@ arquivos. Em todo repositório com arquivo `VERSION`:
    `VERSION`.
 4. **Paridade tag × VERSION**: quando o repositório tem tags de release
    (refs `v<x.y.z>` ou `<x.y.z>` em `.git/refs/tags/` ou em
-   `.git/packed-refs`), a maior tag SemVer é idêntica ao `VERSION`.
+   `.git/packed-refs`), toda tag é de release limpa (SemVer puro, sem
+   sufixo `-dev` ou pré-release) e a maior tag SemVer **não excede** o
+   `VERSION`: a tag nunca está à frente do arquivo de versão. No selo
+   da release, tag e `VERSION` coincidem; entre releases, o `VERSION`
+   de trabalho pode estar à frente da última tag, nunca atrás.
    Repositório sem nenhuma tag ainda não selou release e este item
    não se aplica.
 
@@ -37,7 +41,7 @@ O motor de governança emite `[FAIL] GOST-010` com um dos códigos:
   cabeçalho `## [x.y.z]` no formato Keep a Changelog.
 - `ERR_SYNC_CHANGELOG_DIVERGENCE` — release mais recente do CHANGELOG
   diferente do `VERSION`.
-- `ERR_SYNC_TAG_DIVERGENCE` — maior tag de release diferente do `VERSION`.
+- `ERR_SYNC_TAG_DIVERGENCE` — tag de release suja (com sufixo de pré-release) ou maior tag de release à frente do `VERSION`.
 
 ## Como Resolver
 1. Corrija o `VERSION` para a versão pretendida, em SemVer puro.
@@ -46,7 +50,8 @@ O motor de governança emite `[FAIL] GOST-010` com um dos códigos:
 3. Registre a release no topo do `CHANGELOG.md` como `## [<VERSION>]`
    com a data, no formato Keep a Changelog.
 4. Sele a tag de release somente sobre a versão limpa igual ao
-   `VERSION` (tags são sempre de release limpa, nunca `-dev`).
+   `VERSION` (tags são sempre de release limpa, nunca `-dev`), e
+   nunca crie tag à frente do `VERSION`.
 5. Re-execute o comando de verificação para validar a conformidade.
 
 ## Desativação Declarativa
