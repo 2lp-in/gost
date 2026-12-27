@@ -30,3 +30,11 @@ ERR_README_EMPTY = "Arquivo README.md está vazio"
 description = "Tolerância zero a arquivos binários compilados (.apk, .exe, .so, .bin, .dll, .dylib) versionados no git"
 [rules.GOST-005.messages]
 ERR_BINARY_IN_GIT = "Arquivo binário pré-compilado detectado no repositório git: {file}"
+
+[rules.GOST-007]
+description = "Auditoria de histórico git sobre os 50 commits mais recentes: todo commit não-merge e não-release deve referenciar um ticket, os marcadores de fase devem ser bem-formados e os commits de fechamento ph9 devem trazer o laudo completo da GOSPLAN-003 (4 seções, no mínimo 15 linhas de corpo)"
+[rules.GOST-007.messages]
+ERR_COMMIT_WITHOUT_TICKET_REF = "Commit sem referência a ticket no cabeçalho: {commit}"
+ERR_PHASE_MARKER_INVALID = "Commit com marcador de fase malformado: {commit}"
+ERR_PHASE9_REPORT_TOO_SHORT = "Commit de fechamento ph9 com laudo de menos de 15 linhas de corpo: {commit}"
+ERR_PHASE9_REPORT_SECTIONS_MISSING = "Commit de fechamento ph9 sem uma das quatro seções do laudo da GOSPLAN-003: {commit}"
