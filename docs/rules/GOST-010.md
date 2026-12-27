@@ -16,11 +16,15 @@ arquivos. Em todo repositório com arquivo `VERSION`:
 2. **Manifestos de pacote em sincronia**: quando presentes, o campo de
    versão de `Cargo.toml` (`package.version`), `package.json`
    (`version`) e `pyproject.toml` (`project.version`) é idêntico ao
-   `VERSION`.
+   **núcleo de release** do `VERSION` (o SemVer puro, sem o sufixo
+   `-dev`/metadados que o `VERSION` de trabalho carrega entre releases).
 3. **CHANGELOG em sincronia**: o `CHANGELOG.md` segue o formato
    Keep a Changelog — contém ao menos um cabeçalho de release na forma
-   `## [x.y.z]` — e o cabeçalho de release mais recente é idêntico ao
-   `VERSION`.
+   `## [x.y.z]` — e o cabeçalho de release mais recente **não excede**
+   o núcleo de release do `VERSION`: o CHANGELOG nunca está à frente
+   do arquivo de versão. No selo da release, os dois coincidem; entre
+   releases, o `VERSION` de trabalho pode estar à frente da última
+   release registrada, nunca atrás.
 4. **Paridade tag × VERSION**: quando o repositório tem tags de release
    (refs `v<x.y.z>` ou `<x.y.z>` em `.git/refs/tags/` ou em
    `.git/packed-refs`), toda tag é de release limpa (SemVer puro, sem
@@ -40,7 +44,7 @@ O motor de governança emite `[FAIL] GOST-010` com um dos códigos:
 - `ERR_SYNC_CHANGELOG_FORMAT` — `CHANGELOG.md` ausente ou sem nenhum
   cabeçalho `## [x.y.z]` no formato Keep a Changelog.
 - `ERR_SYNC_CHANGELOG_DIVERGENCE` — release mais recente do CHANGELOG
-  diferente do `VERSION`.
+  à frente do núcleo de release do `VERSION`.
 - `ERR_SYNC_TAG_DIVERGENCE` — tag de release suja (com sufixo de pré-release) ou maior tag de release à frente do `VERSION`.
 
 ## Como Resolver

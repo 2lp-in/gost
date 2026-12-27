@@ -109,8 +109,8 @@ if [ -n "$LUNOKHOD_BIN" ]; then
     check "6. [FUNCIONAL] manifesto divergente do VERSION falha na GOST-010" run_fixture "$TMP_FX/manifesto-divergente" FAIL
 
     make_fixture "$TMP_FX/changelog-divergente"
-    sed -i 's/## \[1.2.3\]/## [1.2.2]/' "$TMP_FX/changelog-divergente/CHANGELOG.md"
-    check "7. [FUNCIONAL] CHANGELOG divergente do VERSION falha na GOST-010" run_fixture "$TMP_FX/changelog-divergente" FAIL
+    sed -i 's/## \[1.2.3\]/## [1.2.4]/' "$TMP_FX/changelog-divergente/CHANGELOG.md"
+    check "7. [FUNCIONAL] CHANGELOG à frente do VERSION falha na GOST-010" run_fixture "$TMP_FX/changelog-divergente" FAIL
 
     make_fixture "$TMP_FX/tag-a-frente"
     : > "$TMP_FX/tag-a-frente/.git/refs/tags/v1.2.4"

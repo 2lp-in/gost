@@ -128,7 +128,8 @@ local function parse(v)
     end
     return nil
 end
-local vparts = parse(ver or "")
+local core = (ver or ""):match("^(%d+%.%d+%.%d+)")
+local vparts = core and parse(core) or nil
 if not vparts then
     return false, "ERR_SYNC_VERSION_INVALID", {}
 end
@@ -144,21 +145,21 @@ end
 if gost.file_exists("Cargo.toml") then
     local t = gost.parse_toml(gost.read_file("Cargo.toml") or "")
     local mv = t and t.package and t.package.version
-    if mv and mv ~= ver then
+    if mv and mv ~= core then
         return false, "ERR_SYNC_MANIFEST_DIVERGENCE", { file = "Cargo.toml" }
     end
 end
 if gost.file_exists("package.json") then
     local t = gost.parse_json(gost.read_file("package.json") or "")
     local mv = t and t.version
-    if mv and mv ~= ver then
+    if mv and mv ~= core then
         return false, "ERR_SYNC_MANIFEST_DIVERGENCE", { file = "package.json" }
     end
 end
 if gost.file_exists("pyproject.toml") then
     local t = gost.parse_toml(gost.read_file("pyproject.toml") or "")
     local mv = t and ((t.project and t.project.version) or (t.tool and t.tool.poetry and t.tool.poetry.version))
-    if mv and mv ~= ver then
+    if mv and mv ~= core then
         return false, "ERR_SYNC_MANIFEST_DIVERGENCE", { file = "pyproject.toml" }
     end
 end
@@ -170,7 +171,8 @@ local latest = cl:match("## %[(%d+%.%d+%.%d+)%]")
 if not latest then
     return false, "ERR_SYNC_CHANGELOG_FORMAT", {}
 end
-if latest ~= ver then
+local latest_parts = parse(latest)
+if latest_parts and cmp(latest_parts, vparts) > 0 then
     return false, "ERR_SYNC_CHANGELOG_DIVERGENCE", {}
 end
 local tags = {}
