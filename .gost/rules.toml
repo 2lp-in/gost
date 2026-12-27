@@ -108,3 +108,403 @@ return true
 '''
 [rules.GOST-005.messages]
 ERR_BINARY_IN_GIT = "Pre-compiled binary file detected in git repository: {file}"
+
+[rules.GOST-008]
+name = "CANONICAL-VERSION-BUMP-JOB"
+severity = "error"
+scope = "project"
+docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-008"
+description = "Artifact-distributing repositories must ship the canonical version-bump job (short chore/version-bump-* branch + PR, HEAD chore(version): loop guard, no [skip ci], ERR_BUMP_PUSH on delivery failure) and a publish gate checking the artifact against VERSION with a hard failure before any upload"
+script = '''
+local manifests = {"Cargo.toml", "package.json", "composer.json", "DESCRIPTION", "pyproject.toml", "build.gradle", "build.gradle.kts"}
+local distributes = false
+for _, m in ipairs(manifests) do
+    if gost.file_exists(m) then
+        distributes = true
+        break
+    end
+end
+if not distributes then
+    return true
+end
+local function workflows_text()
+    local chunks = {}
+    for _, dir in ipairs({".forgejo/workflows", ".github/workflows"}) do
+        if gost.is_dir(dir) then
+            for _, f in ipairs(gost.list_files(dir)) do
+                local c = gost.read_file(f)
+                if c then
+                    chunks[#chunks + 1] = c
+                end
+            end
+        end
+    end
+    return table.concat(chunks, "\n")
+end
+local wf = workflows_text()
+if not wf:find("version-bump", 1, true) then
+    return false, "ERR_BUMP_JOB_MISSING", {}
+end
+if not wf:find("chore/version-bump-", 1, true) then
+    return false, "ERR_BUMP_BRANCH_PATTERN", {}
+end
+if not wf:find("chore(version):", 1, true) then
+    return false, "ERR_BUMP_LOOP_GUARD", {}
+end
+if wf:find("[skip ci]", 1, true) then
+    return false, "ERR_BUMP_SKIP_CI", {}
+end
+if not wf:find("ERR_BUMP_PUSH", 1, true) then
+    return false, "ERR_BUMP_PUSH_MISSING", {}
+end
+local upload_at = wf:find("upload", 1, true)
+if not upload_at then
+    return false, "ERR_PUBLISH_GATE_MISSING", {}
+end
+local before_upload = wf:sub(1, upload_at - 1)
+if not before_upload:find("VERSION", 1, true) or not before_upload:find("exit 1", 1, true) then
+    return false, "ERR_PUBLISH_GATE_MISSING", {}
+end
+return true
+'''
+[rules.GOST-008.messages]
+ERR_BUMP_JOB_MISSING = "No workflow defines the canonical version-bump job"
+ERR_BUMP_BRANCH_PATTERN = "The version-bump workflow does not reference the short chore/version-bump-* branch pattern"
+ERR_BUMP_LOOP_GUARD = "The version-bump workflow lacks the loop guard over the chore(version): HEAD commit"
+ERR_BUMP_SKIP_CI = "The version-bump workflow uses [skip ci] as its loop guard, which is forbidden"
+ERR_BUMP_PUSH_MISSING = "The version-bump workflow does not reference ERR_BUMP_PUSH for delivery failures"
+ERR_PUBLISH_GATE_MISSING = "The publish workflow does not check the artifact against VERSION with a hard failure (exit 1) before the first upload"
+[rules.GOST-009]
+name = "PHASE-HISTORY-AUDIT"
+severity = "error"
+scope = "git-history"
+docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-009"
+description = "Git-history audit over the 50 most recent commits: every non-merge, non-release commit must reference a ticket, phase markers must be well-formed, and ph9 closing commits must carry the full GOSPLAN-003 report (4 sections, at least 15 body lines)"
+script = '''
+local commits = gost.git_commits(50)
+local function has_section(body, a, b)
+    return body:find(a, 1, true) ~= nil or body:find(b, 1, true) ~= nil
+end
+for _, c in ipairs(commits) do
+    local header = c.header or ""
+    local body = c.body or ""
+    local parents = c.parents or {}
+    if #parents < 2
+        and not header:match("^chore%(release%):")
+        and not header:match("^chore%(version%):") then
+        local is_ph9 = header:find("%(closes #%d+ %- ph9%)") ~= nil
+        local has_ref = header:find("%(ref #%d+") ~= nil
+            or header:find("%(closes #%d+") ~= nil
+            or header:find("ref [%w%.%-_]+/[%w%.%-_]+#%d+") ~= nil
+        if not has_ref then
+            return false, "ERR_COMMIT_WITHOUT_TICKET_REF", { commit = c.hash }
+        end
+        if header:find("- ph", 1, true) then
+            local ok = header:find("%(ref #%d+ %- ph[3-8]%)") ~= nil
+                or is_ph9
+                or header:find("%(closes #%d+ %- chore%)") ~= nil
+            if not ok then
+                return false, "ERR_PHASE_MARKER_INVALID", { commit = c.hash }
+            end
+        end
+        if is_ph9 then
+            if gost.count_lines(body) < 15 then
+                return false, "ERR_PHASE9_REPORT_TOO_SHORT", { commit = c.hash }
+            end
+            local sections_ok = has_section(body, "[Resumo]:", "[Summary]:")
+                and has_section(body, "[Solução]:", "[Solution]:")
+                and has_section(body, "[Decisões Recusadas]:", "[Rejected Decisions]:")
+                and has_section(body, "[Validação]:", "[Validation]:")
+            if not sections_ok then
+                return false, "ERR_PHASE9_REPORT_SECTIONS_MISSING", { commit = c.hash }
+            end
+        end
+    end
+end
+return true
+'''
+[rules.GOST-009.messages]
+ERR_COMMIT_WITHOUT_TICKET_REF = "Commit without a ticket reference in its header: {commit}"
+ERR_PHASE_MARKER_INVALID = "Commit with a malformed phase marker: {commit}"
+ERR_PHASE9_REPORT_TOO_SHORT = "ph9 closing commit with a report shorter than 15 body lines: {commit}"
+ERR_PHASE9_REPORT_SECTIONS_MISSING = "ph9 closing commit missing one of the four GOSPLAN-003 report sections: {commit}"
+
+[rules.GOST-014]
+name = "NO-DEBUG-TOKENS"
+severity = "error"
+scope = "project"
+docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-014"
+description = "No debug token (dbg!, debugger;, var_dump, dd(), print_r, console.log) may remain in final code files"
+script = '''
+local tokens = {"dbg!", "debugger;", "var_dump", "print_r", "console.log", "dd()"}
+local code_exts = {".rs", ".js", ".ts", ".php", ".sh", ".py"}
+local files = gost.list_files(".")
+for _, f in ipairs(files) do
+    local is_code = false
+    for _, ext in ipairs(code_exts) do
+        if f:sub(-#ext) == ext then is_code = true end
+    end
+    local excluded = f:find("test", 1, true) or f:find("fixture", 1, true) or f:find("spec", 1, true) or f:sub(1, 5) == "docs/"
+    if is_code and not excluded then
+        local content = gost.read_file(f)
+        if content then
+            for _, tok in ipairs(tokens) do
+                if content:find(tok, 1, true) then
+                    return false, "ERR_DEBUG_TOKEN_FOUND", { file = f, token = tok }
+                end
+            end
+        end
+    end
+end
+return true
+'''
+[rules.GOST-014.messages]
+ERR_DEBUG_TOKEN_FOUND = "Debug token '{token}' found in final code file: {file}"
+
+[rules.GOST-015]
+name = "COVERAGE-GATE-IN-CI"
+severity = "error"
+scope = "project"
+docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-015"
+description = "Repositories with a code manifest must declare a coverage job in the hermetic CI pipeline with a machine-readable threshold of at least 90 percent"
+script = '''
+local manifests = {"Cargo.toml", "package.json", "composer.json", "pyproject.toml"}
+local has_manifest = false
+for _, m in ipairs(manifests) do
+    if gost.file_exists(m) then has_manifest = true end
+end
+if not has_manifest then
+    return true
+end
+if not gost.file_exists(".forgejo/workflows/ci.yml") then
+    return false, "ERR_COVERAGE_GATE_MISSING", {}
+end
+local ci = gost.read_file(".forgejo/workflows/ci.yml")
+if not ci or not ci:find("coverage", 1, true) then
+    return false, "ERR_COVERAGE_GATE_MISSING", {}
+end
+local threshold = ci:match("COVERAGE_MIN[^%d]*(%d+)") or ci:match("%-%-fail%-under[^%d]*(%d+)") or ci:match("%-%-min%-coverage[^%d]*(%d+)")
+if not threshold then
+    return false, "ERR_COVERAGE_GATE_MISSING", {}
+end
+if tonumber(threshold) < 90 then
+    return false, "ERR_COVERAGE_THRESHOLD_BELOW_90", { threshold = threshold }
+end
+return true
+'''
+[rules.GOST-015.messages]
+ERR_COVERAGE_GATE_MISSING = "Coverage job with a machine-readable threshold is missing from .forgejo/workflows/ci.yml"
+ERR_COVERAGE_THRESHOLD_BELOW_90 = "Coverage threshold '{threshold}' is below the required minimum of 90"
+
+[rules.GOST-010]
+name = "VERSION-MANIFEST-CHANGELOG-SYNC"
+severity = "error"
+scope = "project"
+docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-010"
+description = "VERSION must be a valid SemVer string and stay in sync with package manifests (Cargo.toml, package.json, pyproject.toml), with the latest Keep a Changelog release heading in CHANGELOG.md, and with release tags (no dirty tag, no tag ahead of VERSION)"
+script = '''
+local ver_raw = gost.read_file("VERSION")
+if not ver_raw then
+    return false, "ERR_SYNC_VERSION_INVALID", {}
+end
+local ver = ver_raw:match("^%s*(.-)%s*$")
+local function parse(v)
+    local a, b, c = v:match("^v?(%d+)%.(%d+)%.(%d+)$")
+    if a then
+        return { tonumber(a), tonumber(b), tonumber(c) }
+    end
+    return nil
+end
+local core = (ver or ""):match("^(%d+%.%d+%.%d+)")
+local vparts = core and parse(core) or nil
+if not vparts then
+    return false, "ERR_SYNC_VERSION_INVALID", {}
+end
+local function cmp(p, q)
+    for i = 1, 3 do
+        if p[i] ~= q[i] then
+            if p[i] < q[i] then return -1 end
+            return 1
+        end
+    end
+    return 0
+end
+if gost.file_exists("Cargo.toml") then
+    local t = gost.parse_toml(gost.read_file("Cargo.toml") or "")
+    local mv = t and t.package and t.package.version
+    if mv and mv ~= core then
+        return false, "ERR_SYNC_MANIFEST_DIVERGENCE", { file = "Cargo.toml" }
+    end
+end
+if gost.file_exists("package.json") then
+    local t = gost.parse_json(gost.read_file("package.json") or "")
+    local mv = t and t.version
+    if mv and mv ~= core then
+        return false, "ERR_SYNC_MANIFEST_DIVERGENCE", { file = "package.json" }
+    end
+end
+if gost.file_exists("pyproject.toml") then
+    local t = gost.parse_toml(gost.read_file("pyproject.toml") or "")
+    local mv = t and ((t.project and t.project.version) or (t.tool and t.tool.poetry and t.tool.poetry.version))
+    if mv and mv ~= core then
+        return false, "ERR_SYNC_MANIFEST_DIVERGENCE", { file = "pyproject.toml" }
+    end
+end
+local cl = gost.read_file("CHANGELOG.md")
+if not cl then
+    return false, "ERR_SYNC_CHANGELOG_FORMAT", {}
+end
+local latest = cl:match("## %[(%d+%.%d+%.%d+)%]")
+if not latest then
+    return false, "ERR_SYNC_CHANGELOG_FORMAT", {}
+end
+local latest_parts = parse(latest)
+if latest_parts and cmp(latest_parts, vparts) > 0 then
+    return false, "ERR_SYNC_CHANGELOG_DIVERGENCE", {}
+end
+local tags = {}
+if gost.is_dir(".git/refs/tags") then
+    for _, f in ipairs(gost.list_files(".git/refs/tags")) do
+        local name = f:match("([^/]+)$")
+        if name then
+            tags[#tags + 1] = name
+        end
+    end
+end
+local packed = gost.read_file(".git/packed-refs")
+if packed then
+    for line in packed:gmatch("[^\n]+") do
+        local t = line:match("refs/tags/(.+)$")
+        if t then
+            tags[#tags + 1] = t:match("^%s*(.-)%s*$")
+        end
+    end
+end
+local highest = nil
+for _, t in ipairs(tags) do
+    local p = parse(t)
+    if not p then
+        return false, "ERR_SYNC_TAG_DIVERGENCE", { tag = t }
+    end
+    if not highest or cmp(p, highest) > 0 then
+        highest = p
+    end
+end
+if highest and cmp(highest, vparts) > 0 then
+    return false, "ERR_SYNC_TAG_DIVERGENCE", {}
+end
+return true
+'''
+[rules.GOST-010.messages]
+ERR_SYNC_VERSION_INVALID = "VERSION file is missing, empty or not a valid SemVer 2.0.0 string"
+ERR_SYNC_MANIFEST_DIVERGENCE = "Package manifest {file} version diverges from VERSION"
+ERR_SYNC_CHANGELOG_FORMAT = "CHANGELOG.md is missing or has no Keep a Changelog release heading (## [x.y.z])"
+ERR_SYNC_CHANGELOG_DIVERGENCE = "Latest CHANGELOG.md release heading diverges from VERSION"
+ERR_SYNC_TAG_DIVERGENCE = "Release tag {tag} is not a clean SemVer tag or a release tag is ahead of VERSION"
+
+[rules.GOST-011]
+name = "NORMATIVE-FRONTMATTER"
+severity = "error"
+scope = "project"
+docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-011"
+description = "The normative document SPEC.md must open with YAML frontmatter declaring standard, tier, version, locale, authority and published_at"
+script = '''
+if not gost.file_exists("SPEC.md") then
+    return true
+end
+local content = gost.read_file("SPEC.md")
+if not content or content:sub(1, 3) ~= "---" then
+    return false, "ERR_FRONTMATTER_MISSING", {}
+end
+local front = content:match("^%-%-%-(.-)%-%-%-") or ""
+for _, field in ipairs({"standard", "tier", "version", "locale", "authority", "published_at"}) do
+    if not front:find(field .. "%s*:") then
+        return false, "ERR_FRONTMATTER_FIELD_MISSING", { field = field }
+    end
+end
+return true
+'''
+[rules.GOST-011.messages]
+ERR_FRONTMATTER_MISSING = "Normative document SPEC.md does not open with YAML frontmatter"
+ERR_FRONTMATTER_FIELD_MISSING = "Frontmatter field '{field}' is missing from SPEC.md"
+
+[rules.GOST-012]
+name = "CLEAN-ROOT"
+severity = "error"
+scope = "project"
+docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-012"
+description = "The repository root must not contain legacy or stray files banned by section 3.1 (GOSTVER, .rules, .prettierrc, .eslintrc, compose.yml, docker-compose.*)"
+script = '''
+local banned = {"GOSTVER", ".rules", ".prettierrc", ".prettierrc.json", ".eslintrc", ".eslintrc.js", "compose.yml", "docker-compose.yml", "docker-compose.yaml"}
+for _, f in ipairs(banned) do
+    if gost.file_exists(f) then
+        return false, "ERR_ROOT_POLLUTION_FOUND", { file = f }
+    end
+end
+return true
+'''
+[rules.GOST-012.messages]
+ERR_ROOT_POLLUTION_FOUND = "Banned legacy/stray file found in repository root: {file}"
+
+[rules.GOST-013]
+name = "EDITORCONFIG-CONTENT"
+severity = "error"
+scope = "project"
+docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-013"
+description = "The root .editorconfig must declare charset = utf-8, end_of_line = lf, insert_final_newline = true and trim_trailing_whitespace = true in the [*] section"
+script = '''
+if not gost.file_exists(".editorconfig") then
+    return false, "ERR_EDITORCONFIG_MISSING", {}
+end
+local content = gost.read_file(".editorconfig") or ""
+-- canonical keys: charset = utf-8, end_of_line = lf, insert_final_newline = true, trim_trailing_whitespace = true
+local required = {
+    {"charset", "charset%s*=%s*utf%-8"},
+    {"end_of_line", "end_of_line%s*=%s*lf"},
+    {"insert_final_newline", "insert_final_newline%s*=%s*true"},
+    {"trim_trailing_whitespace", "trim_trailing_whitespace%s*=%s*true"},
+}
+for _, pair in ipairs(required) do
+    if not content:find(pair[2]) then
+        return false, "ERR_EDITORCONFIG_KEY_MISSING", { key = pair[1] }
+    end
+end
+return true
+'''
+[rules.GOST-013.messages]
+ERR_EDITORCONFIG_MISSING = "Root .editorconfig file is missing"
+ERR_EDITORCONFIG_KEY_MISSING = "Canonical key '{key}' is missing or divergent in .editorconfig"
+
+[rules.GOST-016]
+name = "PROFILE-TOML-CONTENT"
+severity = "error"
+scope = "project"
+docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-016"
+description = "The .gost/profile.toml content must declare url, version, languages and locales, with a plain SemVer version and a versioned profile URL"
+script = '''
+if not gost.file_exists(".gost/profile.toml") then
+    return false, "ERR_PROFILE_FIELD_MISSING", { field = "profile" }
+end
+local ok, profile = pcall(gost.parse_toml, gost.read_file(".gost/profile.toml"))
+if not ok or type(profile) ~= "table" then
+    return false, "ERR_PROFILE_FIELD_MISSING", { field = "toml" }
+end
+for _, field in ipairs({"url", "version", "languages", "locales"}) do
+    if profile[field] == nil then
+        return false, "ERR_PROFILE_FIELD_MISSING", { field = field }
+    end
+end
+local ver = tostring(profile["version"])
+if not ver:match("^%d+%.%d+%.%d+$") then
+    return false, "ERR_PROFILE_VERSION_INVALID", { version = ver }
+end
+local url = tostring(profile["url"])
+if not url:match("^https://") then
+    return false, "ERR_PROFILE_URL_INVALID", { url = url }
+end
+return true
+'''
+[rules.GOST-016.messages]
+ERR_PROFILE_FIELD_MISSING = "Field '{field}' is missing from .gost/profile.toml"
+ERR_PROFILE_VERSION_INVALID = "Profile version '{version}' is not plain SemVer (no v prefix, no -dev suffix)"
+ERR_PROFILE_URL_INVALID = "Profile url '{url}' is not a versioned https profile URL"

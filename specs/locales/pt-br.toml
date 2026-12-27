@@ -31,12 +31,42 @@ description = "Tolerância zero a arquivos binários compilados (.apk, .exe, .so
 [rules.GOST-005.messages]
 ERR_BINARY_IN_GIT = "Arquivo binário pré-compilado detectado no repositório git: {file}"
 
-[rules.GOST-016]
-description = "O conteúdo do .gost/profile.toml deve declarar url, version, languages e locales, com versão SemVer puro e URL versionada do perfil"
-[rules.GOST-016.messages]
-ERR_PROFILE_FIELD_MISSING = "Campo '{field}' ausente em .gost/profile.toml"
-ERR_PROFILE_VERSION_INVALID = "Versão do perfil '{version}' não é SemVer puro (sem prefixo v, sem sufixo -dev)"
-ERR_PROFILE_URL_INVALID = "URL do perfil '{url}' não é a URL https versionada do perfil"
+[rules.GOST-008]
+description = "Repositórios que distribuem artefato devem ter o job canônico version-bump (branch curta chore/version-bump-* + PR, guarda anti-laço sobre o HEAD chore(version):, sem [skip ci], ERR_BUMP_PUSH em falha de entrega) e o portão de publicação que confere o artefato contra o VERSION com falha dura antes de qualquer upload"
+[rules.GOST-008.messages]
+ERR_BUMP_JOB_MISSING = "Nenhum workflow define o job canônico version-bump"
+ERR_BUMP_BRANCH_PATTERN = "O workflow do version-bump não referencia o padrão de branch curta chore/version-bump-*"
+ERR_BUMP_LOOP_GUARD = "O workflow do version-bump não tem a guarda anti-laço sobre o commit HEAD chore(version):"
+ERR_BUMP_SKIP_CI = "O workflow do version-bump usa [skip ci] como guarda anti-laço, o que é proibido"
+ERR_BUMP_PUSH_MISSING = "O workflow do version-bump não referencia ERR_BUMP_PUSH para falhas de entrega"
+ERR_PUBLISH_GATE_MISSING = "O workflow de publicação não confere o artefato contra o VERSION com falha dura (exit 1) antes do primeiro upload"
+[rules.GOST-009]
+description = "Auditoria de histórico git sobre os 50 commits mais recentes: todo commit não-merge e não-release deve referenciar um ticket, os marcadores de fase devem ser bem-formados e os commits de fechamento ph9 devem trazer o laudo completo da GOSPLAN-003 (4 seções, no mínimo 15 linhas de corpo)"
+[rules.GOST-009.messages]
+ERR_COMMIT_WITHOUT_TICKET_REF = "Commit sem referência a ticket no cabeçalho: {commit}"
+ERR_PHASE_MARKER_INVALID = "Commit com marcador de fase malformado: {commit}"
+ERR_PHASE9_REPORT_TOO_SHORT = "Commit de fechamento ph9 com laudo de menos de 15 linhas de corpo: {commit}"
+ERR_PHASE9_REPORT_SECTIONS_MISSING = "Commit de fechamento ph9 sem uma das quatro seções do laudo da GOSPLAN-003: {commit}"
+
+[rules.GOST-014]
+description = "Nenhum token de depuração (dbg!, debugger;, var_dump, dd(), print_r, console.log) pode permanecer em arquivo de código final"
+[rules.GOST-014.messages]
+ERR_DEBUG_TOKEN_FOUND = "Token de depuração '{token}' encontrado em arquivo de código final: {file}"
+
+[rules.GOST-015]
+description = "Repositórios com manifesto de código devem declarar job de cobertura na esteira hermética com limiar legível por máquina de no mínimo 90%"
+[rules.GOST-015.messages]
+ERR_COVERAGE_GATE_MISSING = "Job de cobertura com limiar legível por máquina ausente em .forgejo/workflows/ci.yml"
+ERR_COVERAGE_THRESHOLD_BELOW_90 = "Limiar de cobertura '{threshold}' abaixo do mínimo exigido de 90"
+
+[rules.GOST-010]
+description = "O VERSION deve ser uma versão SemVer válida e permanecer em sincronia com os manifestos de pacote (Cargo.toml, package.json, pyproject.toml), com o cabeçalho de release mais recente do CHANGELOG.md (Keep a Changelog) e com as tags de release (sem tag suja e sem tag à frente do VERSION)"
+[rules.GOST-010.messages]
+ERR_SYNC_VERSION_INVALID = "Arquivo VERSION ausente, vazio ou fora do SemVer 2.0.0"
+ERR_SYNC_MANIFEST_DIVERGENCE = "Versão do manifesto de pacote {file} diverge do VERSION"
+ERR_SYNC_CHANGELOG_FORMAT = "CHANGELOG.md ausente ou sem cabeçalho de release no formato Keep a Changelog (## [x.y.z])"
+ERR_SYNC_CHANGELOG_DIVERGENCE = "Cabeçalho de release mais recente do CHANGELOG.md diverge do VERSION"
+ERR_SYNC_TAG_DIVERGENCE = "Tag de release {tag} não é uma tag SemVer limpa ou há tag de release à frente do VERSION"
 
 [rules.GOST-011]
 description = "O documento normativo SPEC.md deve abrir com frontmatter YAML declarando standard, tier, version, locale, authority e published_at"
@@ -54,3 +84,10 @@ description = "O .editorconfig da raiz deve declarar charset = utf-8, end_of_lin
 [rules.GOST-013.messages]
 ERR_EDITORCONFIG_MISSING = "Arquivo .editorconfig não encontrado na raiz"
 ERR_EDITORCONFIG_KEY_MISSING = "Chave canônica '{key}' ausente ou divergente no .editorconfig"
+
+[rules.GOST-016]
+description = "O conteúdo do .gost/profile.toml deve declarar url, version, languages e locales, com versão SemVer puro e URL versionada do perfil"
+[rules.GOST-016.messages]
+ERR_PROFILE_FIELD_MISSING = "Campo '{field}' ausente em .gost/profile.toml"
+ERR_PROFILE_VERSION_INVALID = "Versão do perfil '{version}' não é SemVer puro (sem prefixo v, sem sufixo -dev)"
+ERR_PROFILE_URL_INVALID = "URL do perfil '{url}' não é a URL https versionada do perfil"
