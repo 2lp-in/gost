@@ -109,11 +109,11 @@ return true
 [rules.GOST-005.messages]
 ERR_BINARY_IN_GIT = "Pre-compiled binary file detected in git repository: {file}"
 
-[rules.GOST-006]
+[rules.GOST-008]
 name = "NO-DEBUG-TOKENS"
 severity = "error"
 scope = "project"
-docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-006"
+docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-008"
 description = "No debug token (dbg!, debugger;, var_dump, dd(), print_r, console.log) may remain in final code files"
 script = '''
 local tokens = {"dbg!", "debugger;", "var_dump", "print_r", "console.log", "dd()"}
@@ -138,14 +138,14 @@ for _, f in ipairs(files) do
 end
 return true
 '''
-[rules.GOST-006.messages]
+[rules.GOST-008.messages]
 ERR_DEBUG_TOKEN_FOUND = "Debug token '{token}' found in final code file: {file}"
 
-[rules.GOST-007]
+[rules.GOST-009]
 name = "COVERAGE-GATE-IN-CI"
 severity = "error"
 scope = "project"
-docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-007"
+docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-009"
 description = "Repositories with a code manifest must declare a coverage job in the hermetic CI pipeline with a machine-readable threshold of at least 90 percent"
 script = '''
 local manifests = {"Cargo.toml", "package.json", "composer.json", "pyproject.toml"}
@@ -172,6 +172,6 @@ if tonumber(threshold) < 90 then
 end
 return true
 '''
-[rules.GOST-007.messages]
+[rules.GOST-009.messages]
 ERR_COVERAGE_GATE_MISSING = "Coverage job with a machine-readable threshold is missing from .forgejo/workflows/ci.yml"
 ERR_COVERAGE_THRESHOLD_BELOW_90 = "Coverage threshold '{threshold}' is below the required minimum of 90"
