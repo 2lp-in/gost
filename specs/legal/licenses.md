@@ -98,7 +98,7 @@ Consulte o arquivo [`LICENSE`](./LICENSE) para o texto legal completo.
 
 ## 6. Validação Automatizada de Conformidade
 
-O schema de regras `specs/rules.json` valida:
+O catálogo de regras `specs/rules.toml` (GOST-002) valida:
 * A presença do arquivo raiz `LICENSE`.
 * A conformidade da licença raiz com os valores válidos do GOST (`CC0-1.0`, `GPL-3.0`, `GPL-3.0-or-later`, `AGPL-3.0`, `Apache-2.0`, `CC-BY-SA-4.0`, `CC-BY-ND-4.0`).
 * A conformidade com a convenção de satélites `LICENSE-MEDIA`, `LICENSE-LOGO` e `LICENSE-APACHE` quando declarados.

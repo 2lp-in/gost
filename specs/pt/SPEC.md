@@ -70,6 +70,7 @@ O ordenamento regulatório do ecossistema estrutura-se em quatro esferas subordi
 
 ### 2.4 Princípio da Unicidade Canônica de Interface (Rotas, Configurações e Flags)
 * Para cada responsabilidade técnica, caminho de API, manifesto de configuração ou opção de CLI, existe **exatamente um único padrão canônico** reconhecido pelo ecossistema. É proibido admitir variações redundantes concorrentes na mesma camada (ex.: proibir `.yaml` vs `.yml`, `rules.json` vs `rules.toml`, arquivos na raiz vs subdiretórios versionados).
+* **Catálogo Único de Regras e Numeração Unificada:** O único catálogo de regras da norma é o `specs/rules.toml` (formato TOML+Lua, identificadores tridigitais `GOST-NNN`), compilado para `.gost/rules.toml` na cascata. O catálogo legado `specs/rules.json` (v2.0.0, série de dois dígitos `GOST-01`…`GOST-27`) está **aposentado**: não é executado pelo motor, não pode ser citado como fonte normativa e a sua numeração não vale em documento vivo. A colisão histórica entre a regra de zero binários do legado (`GOST-24`) e a do catálogo (`GOST-005`) resolve-se a favor do catálogo: a regra é **`GOST-005`** em toda a norma. Os identificadores `GOST-26` (manifesto de metadados, §3.2) e `GOST-27` (pureza de domínio, §12) subsistem apenas como nomes de cláusula desta SPEC, sem regra de catálogo correspondente e sem colisão com identificador algum do catálogo, até a sua eventual conversão mecânica.
 * **Exceções Canônicas Estritas e Delimitadas:**
   1. **Hierarquia Escalar de Configuração:** Quando uma ferramenta suportar configurações em múltiplos escopos, a busca obedece à ordem estrita de precedência:
      - **1º Local (Projeto):** Raiz ou diretório normativo do repositório (`.gost/profile.toml`, `.cccprc`).
@@ -254,9 +255,16 @@ O fluxo de trabalho em repositórios GOST **DEVE** seguir o ciclo rigoroso de **
    - `[Solução]:` Descrição das modificações arquiteturais e técnicas efetuadas.
    - `[Validação]:` Relação dos testes determinísticos e gates executados para comprovação.  
    *No momento do merge — ato exclusivo da forja (Cláusula 10) —, esse laudo é extraído do commit de fechamento e registrado como comentário de fechamento no issue tracker.*
-6. **Fast-Tracks Declarados:**
-   - `docs`: Isenção formal das Fases 4 a 7 (exige estritamente as Fases 1, 2, 3, 8 e 9).
-   - `chore`: Isenção formal das Fases 4 e 7 para manutenções de infraestrutura (exige estritamente as Fases 1, 2, 3, 5, 8 e 9).
+6. **Exceções Gerais ao Ciclo com Vermelho — Agrupamento Único:** As exceções **gerais** ao ciclo DD-TDD completo — as que valem para todos os casos enquadrados, sem decisão caso a caso — estão declaradas **somente nesta cláusula**, que é o ponto único de consulta das dispensas de ciclo desta norma; qualquer outra seção que trate de dispensa de fases remete a ela. São **três formas distintas**:
+   - **Fast-track `docs`:** Isenção formal das Fases 4 a 7 (exige estritamente as Fases 1, 2, 3, 8 e 9).
+   - **Fast-track `chore`:** Isenção formal das Fases 4 e 7 para manutenções de infraestrutura (exige estritamente as Fases 1, 2, 3, 5, 8 e 9).
+   - **Classe de isenção — aceite sobre comportamento já entregue:** Quando o objeto do ciclo é **aceite de degrau** — a prova, por roteiro de aceite, de comportamento **já mergeado** à `main` —, a prova de vermelho da Fase 4 é **estruturalmente impossível**: o roteiro passa contra a árvore anterior justamente porque prova o que já está entregue, e exigir um teste que falhe seria forçar a invenção de um teste desnecessário, o que esta norma veda — **a regra não pode forçar a gente a inventar teste desnecessário**. Esta classe é característica de codificação, não de edição ou manutenção menor, e **não** é um fast-track: nenhuma fase é isentada além do portão do vermelho. Para ela, e só para ela:
+     - a **declaração da classe** consta do corpo do commit da Fase 3 e é reafirmada no da Fase 4, identificando o comportamento já entregue que o aceite prova;
+     - a **prova substituta** é o roteiro de aceite **verde contra o binário real**, executado e registrado no ciclo — é essa prova, e não um vermelho inexistente, que a guarda confere;
+     - a isenção **vale em cadeia**: nenhuma fase posterior **PODE** cobrar artefato derivado do vermelho — em especial o carimbo `Red-Proof:` — de um ciclo enquadrado nesta classe;
+     - a classe **não é** waiver nem porta genérica de dispensa: fora do seu enquadramento estrito, a prova de vermelho permanece obrigatória em sua forma integral.
+     *(Evidência: burburinho#80 — aceite do degrau 4 com roteiro 9/9 verde contra o comportamento já mergeado; a guarda transplantou a bancada pra árvore anterior e o teste passou, sem vermelho honesto a produzir; na Fase 5, a guarda cobrou o carimbo `Red-Proof:`, que só ela grava quando mede um vermelho.)*
+   - **Apontadores (naturezas distintas, fora das formas acima):** a **Exceção Delimitada (sem ticket)**, da Cláusula 7 — dispensa de ticket para correção pequena sem código de produto, que **não é um ciclo** e não isenta fase alguma; e o **waiver**, do §14.2 — mecanismo de exceção **individual**, para um caso concreto, mediante decisão registrada em ticket. Ambos constam deste agrupamento apenas como apontadores, para que a consulta seja única; seus textos e naturezas permanecem os das suas cláusulas próprias.
 7. **Proibição Absoluta de Commit Direto na `main`:** É estritamente proibido commitar diretamente na branch base `main`. Todo trabalho reside em branch de ticket isolada.
    - **Exceção Delimitada (sem ticket):** Commits dos tipos `chore`, `ci` e `build` **PODEM** ser feitos sem ticket, desde que cumpram cumulativamente as condições: (a) tratar-se de correção pequena; e (b) não envolver nenhum código de produto — apenas arquivos de configuração, documentação, CI ou build. A rota de entrega depende da branch protection da `main`:
      - **Sem branch protection na `main`** (ou com whitelist de push que admita o autor): o commit **PODE** ser feito diretamente na `main`, sem branch.
@@ -308,14 +316,14 @@ O fluxo de trabalho em repositórios GOST **DEVE** seguir o ciclo rigoroso de **
 | **1** | **Ticket / Issue** | ✅ **OBRIGATÓRIO** | *(Abertura no tracker — sem commit)* |
 | **2** | **New Branch** | ✅ **OBRIGATÓRIO** | *(Criação da branch — sem commit)* |
 | **3** | **Doc / Spec Contract** | ✅ **OBRIGATÓRIO** | `docs: specify <comportamento> (ref #<id> - ph3)` |
-| **4** | **Red: Failing Test** | 🔴 **OBRIGATÓRIO** *(exceto fast-track)* | `test: add failing test for <requisito> (ref #<id> - ph4)` |
+| **4** | **Red: Failing Test** | 🔴 **OBRIGATÓRIO** *(exceto fast-track e a classe de isenção da Cláusula 6 do §5.1)* | `test: add failing test for <requisito> (ref #<id> - ph4)` |
 | **5** | **Green: Implement** | ✅ **OBRIGATÓRIO** | `feat: implement <funcionalidade> (ref #<id> - ph5)` ou `fix: resolve <bug> (ref #<id> - ph5)` |
 | **6** | **Refactor to Excellence** | 🟡 **CONDICIONAL** | `refactor: optimize and polish <escopo> (ref #<id> - ph6)` |
 | **7** | **Mutation Test & Fortify** | 🔴 **OBRIGATÓRIO** para `fix` e código de domínio; 🟡 **CONDICIONAL** nos demais casos *(ordem estrita)* | `test: eliminate surviving mutants in <escopo> (ref #<id> - ph7)` *(testes primeiro)*;<br>`refactor: eliminate dead code in <escopo> (ref #<id> - ph7)` *(código depois)* |
 | **8** | **Fast Local Hygiene** | ✅ **OBRIGATÓRIO** | `fix: lint and formatting hygiene (ref #<id> - ph8)` *(se houver ajustes)* |
 | **9** | **Finish Docs & Close** | ✅ **OBRIGATÓRIO** | `<tipo>: finalize <escopo> (closes #<id> - ph9)` *(com Laudo no corpo)* |
 
-**Portão Mecânico da Fase 4 — Prova de Vermelho:** O teste novo da Fase 4 **DEVE** ser executado contra o código anterior à mudança e **DEVE** falhar (vermelho comprovado e registrado). Sem a prova de vermelho, o ciclo **não avança** para a Fase 5. A prova é executada localmente pelo Maestro no commit da Fase 4 e repetida na esteira de CI. Teste sem asserção não produz vermelho válido: não conta para a prova de vermelho nem para a cobertura (§7.2).
+**Portão Mecânico da Fase 4 — Prova de Vermelho:** O teste novo da Fase 4 **DEVE** ser executado contra o código anterior à mudança e **DEVE** falhar (vermelho comprovado e registrado). Sem a prova de vermelho, o ciclo **não avança** para a Fase 5. A prova é executada localmente pelo Maestro no commit da Fase 4 e repetida na esteira de CI. Teste sem asserção não produz vermelho válido: não conta para a prova de vermelho nem para a cobertura (§7.2). **Ressalva da classe de isenção:** na classe **aceite sobre comportamento já entregue** (Cláusula 6 do §5.1), este portão é satisfeito pela prova substituta da classe — o roteiro de aceite verde contra o binário real —, e o efeito em cadeia veda que qualquer fase posterior cobre o carimbo `Red-Proof:` ou outro artefato derivado do vermelho.
 
 ### 5.4 Taxonomia Formal de Tickets
 
@@ -450,7 +458,7 @@ A vitrine estática deve declarar cabeçalhos `X-Content-Type-Options: nosniff`,
 * Builds de release e empacotamento ocorrem exclusivamente na esteira; é proibido compilar releases pesadas na máquina local.
 * As filas de publicação (`build`/`release`/`deploy`) executam-se pelos serviços de casa (§10.1); o arquivo de checks externo contém apenas a fila `test` e suas dependências de verificação.
 
-### 10.3 Zero Binários no Histórico Git (Regra `GOST-24`)
+### 10.3 Zero Binários no Histórico Git (Regra `GOST-005`)
 É expressamente proibido versionar artefatos compilados, arquivos ELF, pacotes ou tarballs (`.exe`, `.dll`, `.so`, `.tar.gz`, `.zip`, `.deb`, `.rpm`, `.apk`) no repositório Git.
 
 ### 10.4 Arquitetura de Distribuição Desacoplada e Retenção de Artefatos
@@ -548,6 +556,8 @@ Aplicações devem respeitar `$XDG_CONFIG_HOME`, `$XDG_DATA_HOME`, `$XDG_STATE_H
 
 ### 14.1 Herança em Cascata de Perfis e `.gost/profile.toml`
 Repositórios declaram a URL base, versão imutável e linguagens do perfil folha em `.gost/profile.toml` (`url`, `version`, `languages`, `locales`). Perfis derivados (`{base_url}/{version}/RULES.md`) especializam e complementam a norma central em ordem hierárquica de precedência através do bloco `inherits_from` (ou diretiva `extends`) apontando exclusivamente para URLs versionadas.
+* **Agnosticismo de linguagem da camada fundamental:** esta norma fundamental **não** hospeda especificações de linguagem. As specs de linguagem são normas da camada tática, com casa canônica no perfil **Kollontai** (`languages/<lang>.md` no repositório `lumen/gost-profile-kollontai`), publicadas sob `https://kollontai.2lp.in/{versão}/languages/<lang>.md`. Perfis operacionais (ex.: Lilya) herdam as specs da Kollontai, aplicando overrides apenas quando necessário (migração decidida no ticket `lumen/gost#45`, recepção em `lumen/gost-profile-kollontai#50`).
+
 
 ### 14.2 Mecanismo de Waivers Auditados
 O waiver é o mecanismo de exceção **individual** desta norma: dispensa uma regra para um caso concreto, mediante decisão registrada em ticket. É um freio cognitivo deliberado — a sua função é tornar a dispensa uma decisão consciente e auditável, jamais um atalho silencioso. Não se confunde com as exceções **gerais** escritas na própria norma (ex.: §5.1, Cláusula 7), que valem para todos os casos enquadrados sem ticket específico.
@@ -558,13 +568,13 @@ O waiver é o mecanismo de exceção **individual** desta norma: dispensa uma re
 
 **Exemplo de waiver válido:**
 ```text
-gost-ignore: GOST-24 (ticket #123 - binário de fixture gerado em build-time e removido antes do release)
+gost-ignore: GOST-005 (ticket #123 - binário de fixture gerado em build-time e removido antes do release)
 ```
 **Exemplo de waiver inválido (inexistente):**
 ```text
-gost-ignore: GOST-24
+gost-ignore: GOST-005
 ```
-Sem referência a ticket e sem motivo, a diretiva acima não produz efeito: a regra `GOST-24` aplica-se integralmente.
+Sem referência a ticket e sem motivo, a diretiva acima não produz efeito: a regra `GOST-005` aplica-se integralmente.
 
 ---
 
