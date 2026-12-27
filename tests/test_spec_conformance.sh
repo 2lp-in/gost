@@ -23,7 +23,8 @@ for er in ['GOST-001', 'GOST-002', 'GOST-003', 'GOST-004', 'GOST-005']:
     assert er in rules, f'Regra obrigatória ausente em rules.toml: {er}'
 assert rules['GOST-005'].get('name') == 'ZERO-BINARIES-IN-GIT', 'GOST-005 deve ser a regra de zero binários (unificação GOST-24 x GOST-005)'
 for rid, r in rules.items():
-    assert 'GOSTVER' not in r.get('script', ''), f'{rid} não pode exigir GOSTVER (proibido pelo §3.1)'
+    script = r.get('script', '')
+    assert 'file_exists(\"GOSTVER\")' not in script and \"file_exists('GOSTVER')\" not in script, f'{rid} não pode exigir GOSTVER (proibido pelo §3.1)'
 
 with open('$SPEC_FILE', 'r', encoding='utf-8') as f:
     spec = f.read()

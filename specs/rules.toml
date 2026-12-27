@@ -401,3 +401,110 @@ ERR_SYNC_MANIFEST_DIVERGENCE = "Package manifest {file} version diverges from VE
 ERR_SYNC_CHANGELOG_FORMAT = "CHANGELOG.md is missing or has no Keep a Changelog release heading (## [x.y.z])"
 ERR_SYNC_CHANGELOG_DIVERGENCE = "Latest CHANGELOG.md release heading diverges from VERSION"
 ERR_SYNC_TAG_DIVERGENCE = "Release tag {tag} is not a clean SemVer tag or a release tag is ahead of VERSION"
+
+[rules.GOST-011]
+name = "NORMATIVE-FRONTMATTER"
+severity = "error"
+scope = "project"
+docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-011"
+description = "The normative document SPEC.md must open with YAML frontmatter declaring standard, tier, version, locale, authority and published_at"
+script = '''
+if not gost.file_exists("SPEC.md") then
+    return true
+end
+local content = gost.read_file("SPEC.md")
+if not content or content:sub(1, 3) ~= "---" then
+    return false, "ERR_FRONTMATTER_MISSING", {}
+end
+local front = content:match("^%-%-%-(.-)%-%-%-") or ""
+for _, field in ipairs({"standard", "tier", "version", "locale", "authority", "published_at"}) do
+    if not front:find(field .. "%s*:") then
+        return false, "ERR_FRONTMATTER_FIELD_MISSING", { field = field }
+    end
+end
+return true
+'''
+[rules.GOST-011.messages]
+ERR_FRONTMATTER_MISSING = "Normative document SPEC.md does not open with YAML frontmatter"
+ERR_FRONTMATTER_FIELD_MISSING = "Frontmatter field '{field}' is missing from SPEC.md"
+
+[rules.GOST-012]
+name = "CLEAN-ROOT"
+severity = "error"
+scope = "project"
+docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-012"
+description = "The repository root must not contain legacy or stray files banned by section 3.1 (GOSTVER, .rules, .prettierrc, .eslintrc, compose.yml, docker-compose.*)"
+script = '''
+local banned = {"GOSTVER", ".rules", ".prettierrc", ".prettierrc.json", ".eslintrc", ".eslintrc.js", "compose.yml", "docker-compose.yml", "docker-compose.yaml"}
+for _, f in ipairs(banned) do
+    if gost.file_exists(f) then
+        return false, "ERR_ROOT_POLLUTION_FOUND", { file = f }
+    end
+end
+return true
+'''
+[rules.GOST-012.messages]
+ERR_ROOT_POLLUTION_FOUND = "Banned legacy/stray file found in repository root: {file}"
+
+[rules.GOST-013]
+name = "EDITORCONFIG-CONTENT"
+severity = "error"
+scope = "project"
+docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-013"
+description = "The root .editorconfig must declare charset = utf-8, end_of_line = lf, insert_final_newline = true and trim_trailing_whitespace = true in the [*] section"
+script = '''
+if not gost.file_exists(".editorconfig") then
+    return false, "ERR_EDITORCONFIG_MISSING", {}
+end
+local content = gost.read_file(".editorconfig") or ""
+-- canonical keys: charset = utf-8, end_of_line = lf, insert_final_newline = true, trim_trailing_whitespace = true
+local required = {
+    {"charset", "charset%s*=%s*utf%-8"},
+    {"end_of_line", "end_of_line%s*=%s*lf"},
+    {"insert_final_newline", "insert_final_newline%s*=%s*true"},
+    {"trim_trailing_whitespace", "trim_trailing_whitespace%s*=%s*true"},
+}
+for _, pair in ipairs(required) do
+    if not content:find(pair[2]) then
+        return false, "ERR_EDITORCONFIG_KEY_MISSING", { key = pair[1] }
+    end
+end
+return true
+'''
+[rules.GOST-013.messages]
+ERR_EDITORCONFIG_MISSING = "Root .editorconfig file is missing"
+ERR_EDITORCONFIG_KEY_MISSING = "Canonical key '{key}' is missing or divergent in .editorconfig"
+
+[rules.GOST-016]
+name = "PROFILE-TOML-CONTENT"
+severity = "error"
+scope = "project"
+docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-016"
+description = "The .gost/profile.toml content must declare url, version, languages and locales, with a plain SemVer version and a versioned profile URL"
+script = '''
+if not gost.file_exists(".gost/profile.toml") then
+    return false, "ERR_PROFILE_FIELD_MISSING", { field = "profile" }
+end
+local ok, profile = pcall(gost.parse_toml, gost.read_file(".gost/profile.toml"))
+if not ok or type(profile) ~= "table" then
+    return false, "ERR_PROFILE_FIELD_MISSING", { field = "toml" }
+end
+for _, field in ipairs({"url", "version", "languages", "locales"}) do
+    if profile[field] == nil then
+        return false, "ERR_PROFILE_FIELD_MISSING", { field = field }
+    end
+end
+local ver = tostring(profile["version"])
+if not ver:match("^%d+%.%d+%.%d+$") then
+    return false, "ERR_PROFILE_VERSION_INVALID", { version = ver }
+end
+local url = tostring(profile["url"])
+if not url:match("^https://") then
+    return false, "ERR_PROFILE_URL_INVALID", { url = url }
+end
+return true
+'''
+[rules.GOST-016.messages]
+ERR_PROFILE_FIELD_MISSING = "Field '{field}' is missing from .gost/profile.toml"
+ERR_PROFILE_VERSION_INVALID = "Profile version '{version}' is not plain SemVer (no v prefix, no -dev suffix)"
+ERR_PROFILE_URL_INVALID = "Profile url '{url}' is not a versioned https profile URL"

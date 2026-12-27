@@ -4,8 +4,11 @@
 
 ### Features
 - **catalog:** regras GOST-014 e GOST-015 no catalogo e paridade pt-br (ref #95 - ph5)
+- **catalog:** regras GOST-011 a GOST-013 e GOST-016 no catalogo e paridade pt-br (ref #98 - ph5)
 
 ### Documentation
+- **catalog:** documentacao individual das regras GOST-011 a GOST-013 e GOST-016 (ref #98 - ph3)
+- **catalog:** norma nomeia as regras GOST-011 a GOST-013 e GOST-016 de conteudo da anatomia (ref #98 - ph3)
 - **norma:** ordem canonica das clausulas GOST-014 e GOST-015 no espelho specs/pt (ref #95 - ph6)
 - **norma:** paridade da SPEC no espelho specs/pt para GOST-014 e GOST-015 (ref #95 - ph6)
 - **catalog:** documentacao individual das regras GOST-014 e GOST-015 (ref #95 - ph3)
@@ -14,11 +17,15 @@
 - **norma:** §5.1 cláusula 6: agrupamento único das exceções ao ciclo com vermelho e a classe de isenção do aceite sobre comportamento já entregue (ref #112 - ph3)
 
 ### Testing
+- **catalog:** mutantes de lista proibida, SemVer e escopo das regras GOST-011 a GOST-013 e GOST-016 (ref #98 - ph7)
+- **catalog:** teste de especificacao das regras GOST-011 a GOST-013 e GOST-016 de conteudo da anatomia (ref #98 - ph4)
 - **catalog:** mutantes de limiar, varredura e escopo das regras GOST-014 e GOST-015 (ref #95 - ph7)
 - **catalog:** teste de especificacao das regras GOST-014 e GOST-015 (cobertura e depuracao) (ref #95 - ph4)
 
 ### Maintenance
 - **catalog:** renumerar regras do #95 para GOST-014 e GOST-015 e atualizar o teste do catalogo (ref #95)
+- **catalog:** atualizar o teste do catalogo para as regras GOST-011 a GOST-013 e GOST-016 (ref #98 - ph8)
+- **catalog:** renumerar a regra PROFILE-TOML-CONTENT do #98 de GOST-010 para GOST-016 por colisao de catalogo (ref #98)
 
 ## [1.7.3] - 2026-12-27
 
