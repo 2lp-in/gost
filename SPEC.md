@@ -70,6 +70,7 @@ O ordenamento regulatório do ecossistema estrutura-se em quatro esferas subordi
 
 ### 2.4 Princípio da Unicidade Canônica de Interface (Rotas, Configurações e Flags)
 * Para cada responsabilidade técnica, caminho de API, manifesto de configuração ou opção de CLI, existe **exatamente um único padrão canônico** reconhecido pelo ecossistema. É proibido admitir variações redundantes concorrentes na mesma camada (ex.: proibir `.yaml` vs `.yml`, `rules.json` vs `rules.toml`, arquivos na raiz vs subdiretórios versionados).
+* **Catálogo Único de Regras e Numeração Unificada:** O único catálogo de regras da norma é o `specs/rules.toml` (formato TOML+Lua, identificadores tridigitais `GOST-NNN`), compilado para `.gost/rules.toml` na cascata. O catálogo legado `specs/rules.json` (v2.0.0, série de dois dígitos `GOST-01`…`GOST-27`) está **aposentado**: não é executado pelo motor, não pode ser citado como fonte normativa e a sua numeração não vale em documento vivo. A colisão histórica entre a regra de zero binários do legado (`GOST-24`) e a do catálogo (`GOST-005`) resolve-se a favor do catálogo: a regra é **`GOST-005`** em toda a norma. Os identificadores `GOST-26` (manifesto de metadados, §3.2) e `GOST-27` (pureza de domínio, §12) subsistem apenas como nomes de cláusula desta SPEC, sem regra de catálogo correspondente e sem colisão com identificador algum do catálogo, até a sua eventual conversão mecânica.
 * **Exceções Canônicas Estritas e Delimitadas:**
   1. **Hierarquia Escalar de Configuração:** Quando uma ferramenta suportar configurações em múltiplos escopos, a busca obedece à ordem estrita de precedência:
      - **1º Local (Projeto):** Raiz ou diretório normativo do repositório (`.gost/profile.toml`, `.cccprc`).
@@ -450,7 +451,7 @@ A vitrine estática deve declarar cabeçalhos `X-Content-Type-Options: nosniff`,
 * Builds de release e empacotamento ocorrem exclusivamente na esteira; é proibido compilar releases pesadas na máquina local.
 * As filas de publicação (`build`/`release`/`deploy`) executam-se pelos serviços de casa (§10.1); o arquivo de checks externo contém apenas a fila `test` e suas dependências de verificação.
 
-### 10.3 Zero Binários no Histórico Git (Regra `GOST-24`)
+### 10.3 Zero Binários no Histórico Git (Regra `GOST-005`)
 É expressamente proibido versionar artefatos compilados, arquivos ELF, pacotes ou tarballs (`.exe`, `.dll`, `.so`, `.tar.gz`, `.zip`, `.deb`, `.rpm`, `.apk`) no repositório Git.
 
 ### 10.4 Arquitetura de Distribuição Desacoplada e Retenção de Artefatos
@@ -558,13 +559,13 @@ O waiver é o mecanismo de exceção **individual** desta norma: dispensa uma re
 
 **Exemplo de waiver válido:**
 ```text
-gost-ignore: GOST-24 (ticket #123 - binário de fixture gerado em build-time e removido antes do release)
+gost-ignore: GOST-005 (ticket #123 - binário de fixture gerado em build-time e removido antes do release)
 ```
 **Exemplo de waiver inválido (inexistente):**
 ```text
-gost-ignore: GOST-24
+gost-ignore: GOST-005
 ```
-Sem referência a ticket e sem motivo, a diretiva acima não produz efeito: a regra `GOST-24` aplica-se integralmente.
+Sem referência a ticket e sem motivo, a diretiva acima não produz efeito: a regra `GOST-005` aplica-se integralmente.
 
 ---
 
