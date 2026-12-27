@@ -109,11 +109,11 @@ return true
 [rules.GOST-005.messages]
 ERR_BINARY_IN_GIT = "Pre-compiled binary file detected in git repository: {file}"
 
-[rules.GOST-006]
+[rules.GOST-008]
 name = "CANONICAL-VERSION-BUMP-JOB"
 severity = "error"
 scope = "project"
-docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-006"
+docs_url = "https://gost.2lp.in/3.3.0/rules/GOST-008"
 description = "Artifact-distributing repositories must ship the canonical version-bump job (short chore/version-bump-* branch + PR, HEAD chore(version): loop guard, no [skip ci], ERR_BUMP_PUSH on delivery failure) and a publish gate checking the artifact against VERSION with a hard failure before any upload"
 script = '''
 local manifests = {"Cargo.toml", "package.json", "composer.json", "DESCRIPTION", "pyproject.toml", "build.gradle", "build.gradle.kts"}
@@ -167,7 +167,7 @@ if not before_upload:find("VERSION", 1, true) or not before_upload:find("exit 1"
 end
 return true
 '''
-[rules.GOST-006.messages]
+[rules.GOST-008.messages]
 ERR_BUMP_JOB_MISSING = "No workflow defines the canonical version-bump job"
 ERR_BUMP_BRANCH_PATTERN = "The version-bump workflow does not reference the short chore/version-bump-* branch pattern"
 ERR_BUMP_LOOP_GUARD = "The version-bump workflow lacks the loop guard over the chore(version): HEAD commit"

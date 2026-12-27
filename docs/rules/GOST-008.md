@@ -1,4 +1,4 @@
-# GOST-006 — CANONICAL-VERSION-BUMP-JOB
+# GOST-008 — CANONICAL-VERSION-BUMP-JOB
 
 ## Severidade
 `ERROR` (Bloqueante)
@@ -35,7 +35,7 @@ por esta cláusula (sites normativos publicam pelo rito de tag, §10.5) e
 a regra não se aplica: retorna conformidade sem erro.
 
 ## Caso Prático de Erro
-O motor de governança emite `[FAIL] GOST-006` com um dos códigos:
+O motor de governança emite `[FAIL] GOST-008` com um dos códigos:
 
 - `ERR_BUMP_JOB_MISSING` — nenhum workflow define o job `version-bump`.
 - `ERR_BUMP_BRANCH_PATTERN` — o workflow do bump não referencia a
