@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.8.0] - 2026-12-28
+
+### Documentation
+- alinhar assinatura do README e rodapé do site à forma canônica (LILYA-002) (ref #111 - ph3)
+
+### Testing
+- **conformance:** exceção estreita do [6/7] pro bloco canônico de assinatura (LILYA-002) (ref #111 - ph8)
+
 ## [1.8.0] - 2026-12-27
 
 ### Features
