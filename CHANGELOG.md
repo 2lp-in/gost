@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.8.0] - 2026-12-28
+
+### Documentation
+- card social no modelo novo da Banca: banner 1200x630, nome e tagline, sem badges nem URLs (ref #103 - ph3)
+
 ## [1.8.0] - 2026-12-27
 
 ### Features
