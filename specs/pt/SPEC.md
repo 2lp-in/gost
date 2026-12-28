@@ -578,6 +578,35 @@ gost-ignore: GOST-005
 ```
 Sem referência a ticket e sem motivo, a diretiva acima não produz efeito: a regra `GOST-005` aplica-se integralmente.
 
+### 14.3 Matriz Ator × Comando do Maestro
+As permissões de execução dos comandos sensíveis do Maestro, por classe de ator, são as desta matriz — o lugar único de consulta, que consolida o que as cláusulas donas de cada comando já dispõem. Os portões técnicos que executam a matriz vivem no Maestro (cccp#225, base; cccp#226, portões; cccp#227, corroboração); a matriz é norma e mora aqui.
+
+**Classes de ator:**
+
+| Classe | Quem é |
+|---|---|
+| `humana` | A Lumen, com o token dela. |
+| `agente-blau` | A Blau, com token próprio de agente. |
+| `agente-agy` | A Rubra (conta `rubra`; histórico `agy`), com token próprio de agente. |
+| `serviço` | Automação declarada (CI, Gossnab, Kombinat, vigias), com credencial de serviço escopada. |
+| `desconhecido` | Sem token reconhecido, token revogado ou classe não declarada. |
+
+**Matriz:** **S** = autorizado no rito comum do comando · **R** = autorizado só com o rito reforçado da linha · **N** = não autorizado · **—** = não se aplica.
+
+| Comando sensível do Maestro | humana | agente-blau | agente-agy | serviço | desconhecido | Rito / âncora |
+|---|---|---|---|---|---|---|
+| Ciclo comum de fases (branch, commit, push de branch de trabalho, fechamento ph9) | S | S | S | N | N | Ciclo DD-TDD pelo Maestro; push de branch só com flag explícita (`--multidev`). Âncora: §6.1 e ciclo de fases da norma. |
+| **Waiver / bypass de guarda** (criar ou editar waiver, `gost-ignore`, `--force` em guarda) | **R** | N | N | N | N | **Só a humana**, com **ticket trazendo a situação inteira** (guarda, motivo, escopo, prazo) e autorização **nomeada, por uso** — registrar no commit não é autorização; agente é proibido de criar/editar waiver. Âncora: gost#93 e §14.2. |
+| **Merge** | N | N | N | N | N | **Nenhuma classe executa merge pelo Maestro/git.** Merge é ato **só pela forja**, sobre PR, com verde no head exato. Âncora: §6.1 (git manual proibido) e regra de main protegida. |
+| Tag / selo de release | R | R | R | N | N | Só via `cccp tag`, só de **release limpa**; versão `-dev` nunca gera tag. Âncora: cláusula de tags/versionamento da norma. |
+| `profile setup` / `profile assemble` (reescreve `.gost/`) | S | S | S | N | N | Dentro de ciclo com ticket; conferir o arquivo gerado depois (perda silenciosa de campo é defeito conhecido — fail-fast, sem aceitar o resultado às cegas). Âncora: cláusulas de anatomia/SSOT (`.gost/profile.toml`). |
+| Publicação de pacote / upload pro registro | R | R | R | R | N | Só dentro do ciclo que a pede, com destino e namespace nomeados no ticket; publicar sob namespace alheio exige a credencial da dona do namespace. Âncora: cláusulas de distribuição/publicação. |
+| Comandos de leitura e diagnóstico (`check`, `status`, listagens) | S | S | S | S | N | Sem rito adicional; `check --strict` continua sendo leitura. |
+
+Comando sensível sem linha nesta matriz: **vale a cláusula dona do comando**, e a ausência de linha é defeito da matriz a corrigir por ticket — nunca autorização implícita. Desconhecido não executa comando sensível em hipótese nenhuma: fail-fast, com erro nomeando a classe recusada.
+
+**Limite — escrito sem fingimento.** A trava distingue atores **pelo token**. Um agente operando com o token da humana é, pro código, **indistinguível da humana** — nenhum portão do Maestro entrega essa distinção e esta cláusula não promete o que o código não entrega. A mitigação vive nas duas pernas que existem de verdade: (1) **processo** — cada agente opera com **token próprio** (blau com o dela, rubra com o dela, serviço com credencial escopada); token da humana em sessão de agente é violação de processo, detectável por auditoria, não por trava; (2) **corroboração ruidosa** — o Maestro corrobora a identidade declarada com sinais independentes e **grita** na divergência (cccp#227), em vez de falhar em silêncio.
+
 ---
 
 ## 15. Governança de Fronteira e Quarentena de Branches (`inbox/*`)
