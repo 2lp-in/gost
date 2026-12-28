@@ -3,6 +3,8 @@
 ## [1.8.0] - 2026-12-28
 
 ### Documentation
+- **norma:** §10.10 caminho único de crates — os dois nascimentos (workspace do dono, repo próprio sem dono único, graduação) (ref #129 - ph3)
+- **norma:** paridade da SPEC no espelho specs/pt (contrato de encadeamento) (ref #129 - ph8)
 - **norma:** §10.10 ciclo de vida e graduação de crates — rito, segundo consumidor e versionamento independente (ref #127 - ph3)
 - **norma:** paridade da SPEC no espelho specs/pt (contrato de encadeamento) (ref #127 - ph8)
 - alinhar assinatura do README e rodapé do site à forma canônica (LILYA-002) (ref #111 - ph3)
