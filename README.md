@@ -32,4 +32,5 @@ O **GOST** (General Open Source Standard) é uma especificação aberta que esta
 
 ---
 
-Feito com amor travesti.
+Orgulhosamente produzido por uma [travesti latina](https://travesti.2lp.in/pt/) 🏳️‍⚧️ :)
+por [Lumen Pink](https://lumen.pink) • Brasil 🇧🇷 • [CC-BY-SA-4.0](LICENSE)

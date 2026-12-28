@@ -3,13 +3,13 @@
 ## [1.8.0] - 2026-12-28
 
 ### Documentation
-- **norma:** paridade da SPEC no espelho specs/pt (contrato de encadeamento) (ref #102 - ph8)
+- alinhar assinatura do README e rodapé do site à forma canônica (LILYA-002) (ref #111 - ph3)
 - **norma:** matriz ator × comando do Maestro no §14.3, vizinhança do §14.2 (ref #102 - ph3)
-
-## [1.8.0] - 2026-12-28
-
-### Documentation
+- **norma:** paridade da SPEC no espelho specs/pt (contrato de encadeamento) (ref #102 - ph8)
 - card social no modelo novo da Banca: banner 1200x630, nome e tagline, sem badges nem URLs (ref #103 - ph3)
+
+### Testing
+- **conformance:** exceção estreita do [6/7] pro bloco canônico de assinatura (LILYA-002) (ref #111 - ph8)
 
 ## [1.8.0] - 2026-12-27
 

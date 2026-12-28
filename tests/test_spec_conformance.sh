@@ -100,10 +100,34 @@ fi
 echo "  README.md tem $readme_lines linhas (<= 50 linhas)."
 
 echo "[6/7] Validando ausência de referências nominais e pessoais na norma base..."
-if grep -rnE "banca\.2lp\.in|gambi\.2lp\.in|lumen\.pink" "${ROOT_DIR}/SPEC.md" "${ROOT_DIR}/README.md"; then
+# SPEC.md: proibição integral, sem exceção.
+if grep -nE "banca\.2lp\.in|gambi\.2lp\.in|lumen\.pink" "${ROOT_DIR}/SPEC.md"; then
   echo "ERRO: Detectadas referências nominais a domínios pessoais na norma base."
   exit 1
 fi
+# README.md: exceção estreita (decisão da Lumen no #111, 2026-12-27) — só o
+# bloco canônico de assinatura da LILYA-002, nas duas linhas exatas abaixo e
+# no fecho do arquivo, pode conter lumen.pink. Ocorrência fora desse bloco
+# (inclusive bloco adulterado ou deslocado do fecho) reprova.
+python3 -c "
+import re
+block = [
+  'Orgulhosamente produzido por uma [travesti latina](https://travesti.2lp.in/pt/) 🏳️‍⚧️ :)',
+  'por [Lumen Pink](https://lumen.pink) • Brasil 🇧🇷 • [CC-BY-SA-4.0](LICENSE)',
+]
+with open('${ROOT_DIR}/README.md', encoding='utf-8') as f:
+    lines = f.read().splitlines()
+while lines and lines[-1] == '':
+    lines.pop()
+if lines[-2:] == block:
+    lines = lines[:-2]
+pat = re.compile(r'banca\.2lp\.in|gambi\.2lp\.in|lumen\.pink')
+hits = [(i + 1, l) for i, l in enumerate(lines) if pat.search(l)]
+for n, l in hits:
+    print(f'README.md:{n}:{l}')
+assert not hits, 'ERRO: referências pessoais fora do bloco canônico de assinatura'
+print('  README.md aprovado: referências pessoais restritas ao bloco canônico de assinatura (LILYA-002)!')
+"
 
 echo "[7/7] Validando arquitetura produtor-curador, retenção e ausência de termos imperialistas..."
 if ! grep -qi "produtor.*curador" "$SPEC_FILE"; then
