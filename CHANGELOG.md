@@ -3,6 +3,8 @@
 ## [1.8.0] - 2026-12-28
 
 ### Documentation
+- **norma:** §10.10 ciclo de vida e graduação de crates — rito, segundo consumidor e versionamento independente (ref #127 - ph3)
+- **norma:** paridade da SPEC no espelho specs/pt (contrato de encadeamento) (ref #127 - ph8)
 - alinhar assinatura do README e rodapé do site à forma canônica (LILYA-002) (ref #111 - ph3)
 - **norma:** matriz ator × comando do Maestro no §14.3, vizinhança do §14.2 (ref #102 - ph3)
 - **norma:** paridade da SPEC no espelho specs/pt (contrato de encadeamento) (ref #102 - ph8)
