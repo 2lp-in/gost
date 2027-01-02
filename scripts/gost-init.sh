@@ -312,7 +312,7 @@ $GI_DESC
 
 ## 📋 Conformidade GOST
 
-Este projeto adota a norma **[GOST](https://codeberg.org/lumenpink/gost)** (Gosplan Standard for Technical Software).
+Este projeto adota a norma **[GOST](https://codeberg.org/2lp-in/gost)** (Gosplan Standard for Technical Software).
 - **Versão GOST:** \`1.1.0\`
 - **Linguagens declaradas:** \`$GI_LANG\`
 - **Licença:** \`$GI_LICENSE\`

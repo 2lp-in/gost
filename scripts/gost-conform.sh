@@ -257,7 +257,7 @@ Repositório adaptado ao padrão GOST.
 
 ## 📋 Conformidade GOST
 
-Este projeto adota a norma **[GOST](https://codeberg.org/lumenpink/gost)** (Gosplan Standard for Technical Software).
+Este projeto adota a norma **[GOST](https://codeberg.org/2lp-in/gost)** (Gosplan Standard for Technical Software).
 EOF"
   _check_file "README.md" "GOST-05-README" "Documentação de entrada do repositório" "$_fix_readme"
 
