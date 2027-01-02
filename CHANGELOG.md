@@ -1,5 +1,113 @@
 # Changelog
 
+## [1.8.0] - 2027-01-02
+
+### Features
+- regra GOST-010 de sincronia de versao no catalogo (closes #96 - ph9)
+- §5.1 cláusula 6: exceções agrupadas e a classe do aceite já entregue (closes #112 - ph9)
+- regras de conteudo da anatomia no catalogo (GOST-010 a GOST-013) (closes #98 - ph9)
+- implementar regra GOST-010 no catalogo (ref #96 - ph5)
+- **catalog:** regras GOST-010 a GOST-013 no catalogo e paridade pt-br (ref #98 - ph5)
+- paridade tag x VERSION: tag nunca a frente do VERSION nem suja (ref #96 - ph3)
+- regra GOST-010 especificada: sincronia VERSION manifestos CHANGELOG e tag (ref #96 - ph3)
+- regra GOST-009 de auditoria git-history no catalogo (closes #94 - ph9)
+- regras de cobertura e depuracao no catalogo (GOST-008/GOST-009) (closes #95 - ph9)
+- implementar regra GOST-007 no catalogo (ref #94 - ph5)
+- regra GOST-008 do bump canonico no catalogo (closes #91 - ph9)
+- **spec:** specs de linguagem migram da camada fundamental pro Kollontai (#117)
+- implementar regra GOST-006 no catalogo (ref #91 - ph5)
+- **catalog:** regras GOST-006 e GOST-007 no catalogo e paridade pt-br (ref #95 - ph5)
+- specs de linguagem migram da camada fundamental pro Kollontai (closes #45 - ph9)
+- **catalog:** regra GOST-006 especificada: job version-bump canonico, ERR_BUMP_PUSH e portao de publicacao (ref #91 - ph3)
+
+### Bug Fixes
+- **conformance:** assertiva anti-GOSTVER mira a exigencia (file_exists), nao a mencao — a GOST-012 lista GOSTVER entre os arquivos banidos da raiz (ref #98)
+- **catalog:** blocos GOST-014/GOST-015 completos na uniao (extracao anterior truncava nas sub-tabelas .messages) (ref #95)
+- **catalog:** reconstruir uniao do catalogo pos-merge — blocos GOST-014/GOST-015 integros e .gost/rules.toml compilado em paridade (ref #95)
+
+### Refactoring
+- atualizar contagem do catalogo para 6 regras com a GOST-010 (ref #96 - ph6)
+- renumerar regra para GOST-009 por colisao de catalogo (ref #94 - ph6)
+- renumerar regra para GOST-008 por colisao de catalogo (ref #91 - ph6)
+
+### Documentation
+- docs(norma): §10.10 caminho único de crates registrado (closes #129 - ph9)
+- docs(norma): paridade da SPEC no espelho specs/pt (contrato de encadeamento) (ref #129 - ph8)
+- docs(norma): §10.10 caminho único de crates — os dois nascimentos (workspace do dono, repo próprio sem dono único, graduação) (ref #129 - ph3)
+- docs(norma): §10.10 política de graduação de crates registrada (closes #127 - ph9)
+- docs(norma): paridade da SPEC no espelho specs/pt (contrato de encadeamento) (ref #127 - ph8) (ref #127 - ph8)
+- docs(norma): §10.10 ciclo de vida e graduação de crates — rito, segundo consumidor e versionamento independente (ref #127 - ph3) (ref #127 - ph3)
+- assinatura canônica (LILYA-002) no README e no rodapé do site (closes #111 - ph9)
+- docs: assinatura canônica (LILYA-002) no README e no rodapé do site (closes #111 - ph9)
+- matriz ator × comando entra na SPEC (§14.3) (closes #102 - ph9)
+- **norma:** paridade da SPEC no espelho specs/pt (contrato de encadeamento) (ref #102 - ph8)
+- **norma:** matriz ator × comando do Maestro no §14.3, vizinhança do §14.2 (ref #102 - ph3)
+- card social no modelo novo da Banca (closes #103 - ph9)
+- card social no modelo novo da Banca: banner 1200x630, nome e tagline, sem badges nem URLs (ref #103 - ph3)
+- alinhar assinatura do README e rodapé do site à forma canônica (LILYA-002) (ref #111 - ph3)
+- **norma:** paridade da SPEC no espelho specs/pt (contrato de encadeamento) (ref #112 - ph8)
+- **norma:** §5.1 cláusula 6: agrupamento único das exceções ao ciclo com vermelho e a classe de isenção do aceite sobre comportamento já entregue (ref #112 - ph3)
+- **catalog:** documentacao individual das regras GOST-010 a GOST-013 (ref #98 - ph3)
+- **catalog:** norma nomeia as regras GOST-010 a GOST-013 de conteudo da anatomia (ref #98 - ph3)
+- **norma:** ordem canonica das clausulas GOST-006 e GOST-007 no espelho specs/pt (ref #95 - ph6)
+- **norma:** paridade da SPEC no espelho specs/pt para GOST-006 e GOST-007 (ref #95 - ph6)
+- **spec:** aposenta specs de linguagem da camada fundamental pro Kollontai (ref #45 - ph3)
+- mapa de cobertura das quatro camadas publicado em docs/ (closes #92 - ph9)
+- **auditoria:** higiene do mapa: remover caminho local de bancada do documento permanente (ref #92 - ph8)
+- **auditoria:** mapa de cobertura clausula x mecanismo das quatro camadas normativas (ref #92 - ph3)
+- **rules:** documentacao da regra GOST-007: auditoria git-history de fases e laudo ph9 (ref #94 - ph3)
+- **catalog:** documentacao individual das regras GOST-006 e GOST-007 (ref #95 - ph3)
+- **catalog:** norma §7.2/§8: job canonico de cobertura e regras GOST-006/GOST-007 (ref #95 - ph3)
+- §10 aderente à realidade: ci_ready, OIDC e passo derradeiro (closes #113 - ph9)
+- **norma:** paridade da SPEC no espelho specs/pt (contrato de encadeamento) (ref #113 - ph8)
+- **norma:** §10.9 — manifesto ci_ready como gatilho único, notify com OIDC e Kombinat como passo derradeiro (ref #113 - ph3)
+
+### Testing
+- **conformance:** exceção estreita do [6/7] pro bloco canônico de assinatura (LILYA-002) (ref #111 - ph8)
+- uniao do catalogo pos-merge da main — expectativas de contagem 7 regras (GOST-008 + GOST-009) (ref #94)
+- adicionar teste vermelho da regra GOST-010 (ref #96 - ph4)
+- **catalog:** mutantes de lista proibida, SemVer e escopo das regras GOST-010 a GOST-013 (ref #98 - ph7)
+- **catalog:** teste de especificacao das regras GOST-010 a GOST-013 de conteudo da anatomia (ref #98 - ph4)
+- adicionar teste vermelho da regra GOST-007 (ref #94 - ph4)
+- **catalog:** mutantes de limiar, varredura e escopo das regras GOST-006 e GOST-007 (ref #95 - ph7)
+- adicionar teste vermelho da regra GOST-006 (ref #91 - ph4)
+- **catalog:** teste de especificacao das regras GOST-006 e GOST-007 (cobertura e depuracao) (ref #95 - ph4)
+
+### Maintenance
+- **org:** atualizar referencias de lumenpink/gost para 2lp-in/gost nos scripts (ref #131 - ph3)
+- **norma:** caminho único de crates — os dois nascimentos no §10.10 (closes #129 - ph9)' (#130) from docs/129-caminho-unico-de-crates-os-dois-nascimentos-no-10-10 into main
+- **norma:** política de graduação de crates da fábrica (§10.10) (closes #127 - ph9)' (#128) from docs/127-politica-de-graduacao-de-crates-da-fabrica-10-10 into main
+- Merge remote-tracking branch 'origin/main' into docs/111-alinhar-assinatura-e-rodape-a-forma-canonica-lilya-002
+- matriz ator × comando entra na SPEC (§14.3) (closes #102 - ph9)' (#125) from docs/102-matriz-ator-comando-quem-pode-o-que-no-maestro into main
+- card social no modelo novo da Banca (closes #103 - ph9)' (#124) from docs/103-atualizar-o-card-social-pro-modelo-novo-da-banca into main
+- **catalog:** regras de conteudo da anatomia no catalogo — GOST-010 a GOST-013 (closes #98)' (#121) from feat/98-rules-catalog-conteudo-do-profile-toml-frontmatter-normativo-raiz-limpa-editorconfig-3-3-1-14-1 into main
+- Merge remote-tracking branch 'origin/main' into feat/98-rules-catalog-conteudo-do-profile-toml-frontmatter-normativo-raiz-limpa-editorconfig-3-3-1-14-1
+- **catalog:** renumerar a regra PROFILE-TOML-CONTENT do #98 de GOST-010 para GOST-016 por colisao de catalogo (ref #98)
+- regra GOST-010 de sincronia de versao no catalogo (closes #96 - ph9)' (#123) from feat/96-rules-catalog-sincronia-version-manifestos-changelog-e-paridade-tag-version-4-1-4-2 into main
+- Merge remote-tracking branch 'origin/main' into feat/96-rules-catalog-sincronia-version-manifestos-changelog-e-paridade-tag-version-4-1-4-2
+- **catalog:** regras de cobertura e depuracao no catalogo — GOST-008 e GOST-009 (closes #95)' (#120) from feat/95-rules-catalog-cobertura-90-na-esteira-como-porta into main
+- Merge remote-tracking branch 'origin/main' into feat/95-rules-catalog-cobertura-90-na-esteira-como-porta
+- **catalog:** renumerar regras do #95 para GOST-014 e GOST-015 por colisao de catalogo (ref #95)
+- regra GOST-009 de auditoria git-history no catalogo (closes #94 - ph9)' (#119) from feat/94-rules-catalog-auditoria-git-history-de-fases-e-laudo-ph9-por-pr into main
+- Merge remote-tracking branch 'origin/main' into feat/94-rules-catalog-auditoria-git-history-de-fases-e-laudo-ph9-por-pr
+- regra GOST-008 do bump canonico no catalogo (closes #91 - ph9)' (#118) from feat/91-rules-catalog-regra-do-bump-canonico-job-version-bump-err-bump-push-e-porta into main
+- Merge remote-tracking branch 'origin/main' into feat/91-rules-catalog-regra-do-bump-canonico-job-version-bump-err-bump-push-e-porta
+- §5.1 cláusula 6 — agrupamento único das exceções e a classe de isenção do aceite já entregue (closes #112 - ph9)' (#122) from feat/112-spec-207-aceite-de-degrau-nao-produz-vermelho-honesto-a-guarda-precisa-identificar-o-caso-em-vez-de-travar into main
+- **catalog:** atualizar o teste do catalogo para as regras GOST-010 a GOST-013 (ref #98 - ph8)
+- **catalog:** aposentar specs/rules.json legado e unificar numeracao GOST-005 (closes #100 - ph9)' (#116) from chore/100-aposentar-specs-rules-json-legado-e-unificar-numerac into main
+- Merge remote-tracking branch 'origin/main' into chore/100-aposentar-specs-rules-json-legado-e-unificar-numerac
+- **catalog:** renumerar regras do #95 para GOST-008 e GOST-009 e atualizar o teste do catalogo (ref #95 - ph8)
+- **auditoria:** mapa de cobertura cláusula × mecanismo das quatro camadas normativas (closes #92 - ph9)' (#115) from docs/92-mapa-de-cobertura-clausula-mecanismo-das-quatro-camadas-normativas-membro-gost-90 into main
+- aposentar rules.json legado e unificar numeracao GOST-005 (closes #100 - ph9)
+- **catalog:** paridade da SPEC no espelho specs/pt (unificacao #100) (ref #100 - ph8)
+- **catalog:** aposentar specs/rules.json e corrigir referencias vivas (ref #100)
+- **catalog:** SPEC §2.4: catalogo unico rules.toml e numeracao unificada GOST-005 (ref #100)
+- §10 aderente à realidade: ci_ready, OIDC e passo derradeiro (closes #113 - ph9)' (#114) from docs/113-10-aderente-a-realidade-notify-ci-ready-com-oidc-gossnab-como-informac into main
+- remontar .gost/ na cascata 3.3.0/1.3.0/2.5.0/2.5.0 (ref #106)' (#110) from chore/106-remontar-gost-cascata-2-5-0 into main
+- remontar .gost/ na cadeia 3.3.0/1.3.0/2.5.0/2.5.0 via cccp profile assemble (ref #106) (ref #106)
+- declarar .gost/profile.toml pinando Lilya 2.5.0 (remontagem apos a publicacao dos sites) (ref #106) (ref #106)
+- **release:** v1.7.2 — selo da cascata GOST 3.3.0 (ref #106)' (#108) from chore/release-v1-7-2 into main
+
 ## [1.8.0] - 2026-12-28
 
 ### Documentation
